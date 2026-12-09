@@ -62,6 +62,81 @@
           <div id="status-text" class="status-text">—</div>
         </div>
       </div>
+
+      <div class="nav-sec nav-sec-ltd" id="panel-opcua" data-panel="opcua">
+        <div class="nav-head collapsed" onclick="togglePanel(this)">
+          <span data-i18n="opcua">OPC UA</span>
+          <svg class="chev" viewBox="0 0 24 24" width="13" height="13"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" fill="none"/></svg>
+        </div>
+        <div class="nav-body" id="panel-opcua-body">
+          <div class="field">
+            <label data-i18n="opcuaEndpoint">Endpoint URL</label>
+            <input type="text" id="opcua-endpoint" value="opc.tcp://localhost:4840" />
+          </div>
+          <div class="field">
+            <label data-i18n="opcuaSampling">采样间隔 (ms)</label>
+            <input type="number" id="opcua-sampling" value="1000" min="100" max="60000" />
+          </div>
+          <div class="btn-row">
+            <button id="opcua-connect-btn" class="btn btn-primary" data-i18n="connect">Connect</button>
+            <button id="opcua-disconnect-btn" class="btn btn-ghost" disabled data-i18n="disconnect">Disconnect</button>
+          </div>
+          <div style="margin-top:8px;padding-top:8px;border-top:1px solid var(--border)">
+            <div class="field">
+              <label data-i18n="opcuaNode">节点 NodeId</label>
+              <div style="display:flex;gap:6px">
+                <input type="text" id="opcua-nodeid" placeholder="ns=2;s=Temperature" style="flex:1" />
+                <button id="opcua-browse-btn" class="btn btn-mini btn-primary" data-i18n="browse">浏览</button>
+                <button id="opcua-sub-btn" class="btn btn-mini btn-primary" data-i18n="subscribe">订阅</button>
+              </div>
+              <span class="hint" data-i18n="opcuaNodeHint">输入 NodeId 点订阅，或点浏览查看节点（Objects 节点：i=85）</span>
+            </div>
+            <div id="opcua-browse" class="src-list"></div>
+            <div id="opcua-nodes" class="src-list"></div>
+          </div>
+          <div id="opcua-status-text" class="status-text">—</div>
+        </div>
+      </div>
+
+      <div class="nav-sec nav-sec-ltd" id="panel-modbus" data-panel="modbus">
+        <div class="nav-head collapsed" onclick="togglePanel(this)">
+          <span data-i18n="modbus">Modbus TCP</span>
+          <svg class="chev" viewBox="0 0 24 24" width="13" height="13"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" fill="none"/></svg>
+        </div>
+        <div class="nav-body" id="panel-modbus-body">
+          <div class="field-row">
+            <div class="field flex-1"><label data-i18n="modbusHost">主机</label><input type="text" id="modbus-host" value="127.0.0.1" /></div>
+            <div class="field" style="width:70px"><label data-i18n="modbusPort">端口</label><input type="number" id="modbus-port" value="502" min="1" max="65535" /></div>
+            <div class="field" style="width:64px"><label data-i18n="modbusUnit">从站 ID</label><input type="number" id="modbus-unit" value="1" min="0" max="247" /></div>
+          </div>
+          <div class="field">
+            <label data-i18n="modbusPoll">轮询间隔 (ms)</label>
+            <input type="number" id="modbus-poll" value="1000" min="100" max="60000" />
+          </div>
+          <div class="btn-row">
+            <button id="modbus-connect-btn" class="btn btn-primary" data-i18n="connect">Connect</button>
+            <button id="modbus-disconnect-btn" class="btn btn-ghost" disabled data-i18n="disconnect">Disconnect</button>
+          </div>
+          <div style="margin-top:8px;padding-top:8px;border-top:1px solid var(--border)">
+            <div class="field-row">
+              <div class="field flex-1"><label data-i18n="modbusLabel">标签</label><input type="text" id="modbus-label" placeholder="Temp" /></div>
+              <div class="field" style="width:84px"><label data-i18n="modbusAddress">地址</label><input type="number" id="modbus-address" placeholder="0" min="0" max="65535" /></div>
+            </div>
+            <div class="field-row">
+              <div class="field flex-1"><label data-i18n="modbusType">类型</label><select id="modbus-type"><option value="holding" data-i18n="holding">保持寄存器</option><option value="input" data-i18n="inputReg">输入寄存器</option></select></div>
+              <div class="field flex-1"><label data-i18n="modbusDatatype">数据类型</label><select id="modbus-datatype"><option value="uint16">uint16</option><option value="int16">int16</option><option value="uint32">uint32</option><option value="int32">int32</option><option value="float32">float32</option><option value="float32-swapped">float32 (CDAB)</option></select></div>
+            </div>
+            <div class="field-row">
+              <div class="field flex-1"><label data-i18n="modbusScale">倍率</label><input type="number" id="modbus-scale" value="1" step="any" /></div>
+              <div class="field flex-1"><label data-i18n="modbusUnitLabel">单位</label><input type="text" id="modbus-unit-label" placeholder="°C" /></div>
+            </div>
+            <span class="hint" data-i18n="modbusAddrHint">0 基协议地址：手册上的 40001 = 地址 0；40002 = 地址 1</span>
+            <div class="btn-row"><button id="modbus-add-btn" class="btn btn-mini btn-primary" data-i18n="addRegister">添加寄存器</button></div>
+            <div id="modbus-registers" class="src-list"></div>
+          </div>
+          <div id="modbus-status-text" class="status-text">—</div>
+        </div>
+      </div>
       <div class="panel-resizer" data-above="connection" data-below="json"></div>
 
       <div class="nav-sec nav-json" id="panel-json" data-panel="json" style="flex:1">
@@ -123,9 +198,12 @@
     <div class="modal-head"><h2 id="modal-title" data-i18n="addChart">Add Chart</h2><button id="modal-close" class="icon-btn">✕</button></div>
     <div class="modal-body">
       <div class="field"><label data-i18n="chartTitle">Chart Title</label><input type="text" id="chart-title" placeholder="Sensors" /></div>
-        <div class="field"><label data-i18n="mqttTopic">MQTT Topic</label><input type="text" id="chart-topic" placeholder="sensor/data" /></div>
+      <div class="field"><label data-i18n="dataSource">数据源</label><select id="chart-source"><option value="mqtt">MQTT</option><option value="opcua">OPC UA</option><option value="modbus">Modbus TCP</option></select></div>
+        <div class="field" id="topic-group"><label data-i18n="mqttTopic">MQTT Topic</label><input type="text" id="chart-topic" placeholder="sensor/data" /></div>
+        <div class="field" id="opcua-node-group" style="display:none"><label data-i18n="opcuaNode">OPC UA 节点</label><select id="chart-opcua-node"></select><span class="hint" data-i18n="opcuaNodeHint2">先在左侧 OPC UA 面板订阅节点</span></div>
+        <div class="field" id="modbus-reg-group" style="display:none"><label data-i18n="modbusRegister">Modbus 寄存器</label><select id="chart-modbus-reg"></select><span class="hint" data-i18n="modbusRegHint">先在左侧 Modbus 面板添加寄存器</span></div>
         <div class="field" id="subkey-group"><label data-i18n="dataPath">Data Path (子对象)</label><select id="chart-subkey"><option value="">— Top Level —</option></select><span class="hint" data-i18n="dataPathHint">Select a sub-object if the JSON is nested</span></div>
-      <div class="field"><label data-i18n="chartMode">Mode</label><select id="chart-mode"><option value="auto" data-i18n="autoMode">Auto Multi-Line</option><option value="manual" data-i18n="manualMode">Custom Expression</option></select></div>
+      <div class="field" id="mode-group"><label data-i18n="chartMode">Mode</label><select id="chart-mode"><option value="auto" data-i18n="autoMode">Auto Multi-Line</option><option value="manual" data-i18n="manualMode">Custom Expression</option></select></div>
       <div class="field" id="expression-group"><label data-i18n="expression">Value Expression</label><input type="text" id="chart-expression" value="data.value" /><span class="hint" data-i18n="expressionHint">Use data for the JSON</span></div>
       <div class="field" id="fields-filter-group">
         <label data-i18n="fieldsFilter">选择字段 <span class="opt">(只显示勾选的字段)</span></label>
@@ -142,8 +220,8 @@
   </div>
 </div>
 
-  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/chartjs-adapter-date-fns@3/dist/chartjs-adapter-date-fns.bundle.min.js"></script>
+  <script src="lib/chart.umd.min.js"></script>
+  <script src="lib/chartjs-adapter-date-fns.bundle.min.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

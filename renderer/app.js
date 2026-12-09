@@ -17,15 +17,15 @@ const DEFAULT_TIME_RANGE = '5m';
 
 /* ─── i18n ─── */
 const I18N = {
-  zh:{appTitle:'MQTT 实时图表',connection:'连接',brokerUrl:'Broker 地址',username:'用户',password:'密码',clientId:'客户端 ID',connect:'连接',disconnect:'断开',testConnection:'⚡ 测试连接 & 演示',charts:'图表',spacing:'间距',clearData:'清除数据',startDemo:'▶ 启动演示数据',addChart:'添加图表',editChart:'编辑图表',chartTitle:'图表标题',mqttTopic:'MQTT 主题',chartMode:'模式',autoMode:'自动多线',manualMode:'自定义表达式',expression:'值表达式',expressionHint:'用 data 访问 JSON',fieldsFilter:'字段过滤',fieldsFilterHint:'逗号分隔。留空 = 显示所有数字字段。',maxPoints:'最大点数',timeRange:'时间范围',allTime:'全部',lineColor:'颜色',yAxisLabel:'Y 轴标签',cancel:'取消',save:'保存',export:'导出 CSV',noChartsTitle:'暂无图表',noChartsDesc:'连接 MQTT 后创建图表。',orTest:'或点击 <strong>测试连接 & 演示</strong> 立即体验。',disconnected:'未连接',connecting:'连接中',connected:'已连接',connectionFailed:'连接失败',offline:'离线重连中',fields:'字段',points:'点',msgRate:'消息/秒',current:'当前',min:'最小',max:'最大',avg:'平均',count:'数量',auto:'自动',manual:'手动',paused:'已暂停',lastUpdate:'最后更新',demoRunning:'演示运行中',jsonPreview:'JSON 预览',jsonWaiting:'等待消息...',limits:'阈值线',upperLimit:'上限',lowerLimit:'下限',limitValue:'值',limitColor:'颜色',limitLabel:'标签',limitEnable:'开启',dataPath:'数据路径 (子对象)',dataPathHint:'如果 JSON 是嵌套结构，选择要监控的子对象',probeTopic:'探测 Topic',probe:'探测',probeHint:'输入 topic 点击探测，查看返回的 JSON 结构',probing:'探测中...',probeSuccess:'已收到数据，查看 JSON 预览',probeFail:'5 秒内未收到消息'},
-  en:{appTitle:'MQTT Charts',connection:'Connection',brokerUrl:'Broker URL',username:'User',password:'Pass',clientId:'Client ID',connect:'Connect',disconnect:'Disconnect',testConnection:'⚡ Test Connection & Demo',charts:'Charts',spacing:'Spacing',clearData:'Clear Data',startDemo:'▶ Start Demo Data',addChart:'Add Chart',editChart:'Edit Chart',chartTitle:'Chart Title',mqttTopic:'MQTT Topic',chartMode:'Mode',autoMode:'Auto Multi-Line',manualMode:'Custom Expression',expression:'Value Expression',expressionHint:'Use data for the JSON',fieldsFilter:'Fields Filter',fieldsFilterHint:'Comma-separated. Empty = show all numeric fields.',maxPoints:'Max Points',timeRange:'Time Range',allTime:'All',lineColor:'Color',yAxisLabel:'Y-axis Label',cancel:'Cancel',save:'Save',export:'Export CSV',noChartsTitle:'No Charts Yet',noChartsDesc:'Connect to MQTT, then create a chart.',orTest:'Or click <strong>Test Connection & Demo</strong> to see it live.',disconnected:'Disconnected',connecting:'Connecting',connected:'Connected',connectionFailed:'Connection failed',offline:'Offline, reconnecting',fields:'Fields',points:'Points',current:'Current',min:'Min',max:'Max',avg:'Avg',count:'Count',auto:'Auto',manual:'Manual',paused:'Paused',lastUpdate:'Last update',demoRunning:'Demo running',jsonPreview:'JSON Preview',jsonWaiting:'Waiting for messages...',limits:'Limits',upperLimit:'Upper',lowerLimit:'Lower',limitValue:'Value',limitColor:'Color',limitLabel:'Label',limitEnable:'Enable',dataPath:'Data Path (sub-object)',dataPathHint:'Select a sub-object if the JSON is nested',probeTopic:'Probe Topic',probe:'Probe',probeHint:'Enter topic, click probe to see JSON structure',probing:'Probing...',probeSuccess:'Data received, check JSON preview',probeFail:'No message in 5s'}
+  zh:{appTitle:'MQTT 实时图表',connection:'连接',brokerUrl:'Broker 地址',username:'用户',password:'密码',clientId:'客户端 ID',connect:'连接',disconnect:'断开',testConnection:'⚡ 测试连接 & 演示',charts:'图表',spacing:'间距',clearData:'清除数据',startDemo:'▶ 启动演示数据',addChart:'添加图表',editChart:'编辑图表',chartTitle:'图表标题',mqttTopic:'MQTT 主题',chartMode:'模式',autoMode:'自动多线',manualMode:'自定义表达式',expression:'值表达式',expressionHint:'用 data 访问 JSON',fieldsFilter:'字段过滤',fieldsFilterHint:'逗号分隔。留空 = 显示所有数字字段。',maxPoints:'最大点数',timeRange:'时间范围',allTime:'全部',lineColor:'颜色',yAxisLabel:'Y 轴标签',cancel:'取消',save:'保存',export:'导出 CSV',noChartsTitle:'暂无图表',noChartsDesc:'连接 MQTT 后创建图表。',orTest:'或点击 <strong>测试连接 & 演示</strong> 立即体验。',disconnected:'未连接',connecting:'连接中',connected:'已连接',connectionFailed:'连接失败',offline:'离线重连中',fields:'字段',points:'点',msgRate:'消息/秒',current:'当前',min:'最小',max:'最大',avg:'平均',count:'数量',auto:'自动',manual:'手动',paused:'已暂停',lastUpdate:'最后更新',demoRunning:'演示运行中',jsonPreview:'JSON 预览',jsonWaiting:'等待消息...',limits:'阈值线',upperLimit:'上限',lowerLimit:'下限',limitValue:'值',limitColor:'颜色',limitLabel:'标签',limitEnable:'开启',dataPath:'数据路径 (子对象)',dataPathHint:'如果 JSON 是嵌套结构，选择要监控的子对象',probeTopic:'探测 Topic',probe:'探测',probeHint:'输入 topic 点击探测，查看返回的 JSON 结构',probing:'探测中...',probeSuccess:'已收到数据，查看 JSON 预览',probeFail:'5 秒内未收到消息',opcua:'OPC UA',modbus:'Modbus TCP',opcuaEndpoint:'Endpoint 地址',opcuaSampling:'采样间隔 (ms)',opcuaNode:'节点 NodeId',browse:'浏览',subscribe:'订阅',opcuaNodeHint:'输入 NodeId 点订阅，或点浏览查看节点（Objects 节点：i=85）',opcuaNodeHint2:'先在左侧 OPC UA 面板订阅节点',modbusHost:'主机',modbusPort:'端口',modbusUnit:'从站 ID',modbusPoll:'轮询间隔 (ms)',modbusAddress:'地址',modbusType:'类型',holding:'保持寄存器',inputReg:'输入寄存器',modbusDatatype:'数据类型',modbusLabel:'标签',modbusScale:'倍率',modbusUnitLabel:'单位',addRegister:'添加寄存器',dataSource:'数据源',modbusRegister:'Modbus 寄存器',modbusRegHint:'先在左侧 Modbus 面板添加寄存器',modbusAddrHint:'0 基协议地址：手册上的 40001 = 地址 0；40002 = 地址 1',noNodes:'暂无订阅节点，点击订阅添加',noRegisters:'暂无寄存器，点击添加',reconnecting:'重连中…'},
+  en:{appTitle:'MQTT Charts',connection:'Connection',brokerUrl:'Broker URL',username:'User',password:'Pass',clientId:'Client ID',connect:'Connect',disconnect:'Disconnect',testConnection:'⚡ Test Connection & Demo',charts:'Charts',spacing:'Spacing',clearData:'Clear Data',startDemo:'▶ Start Demo Data',addChart:'Add Chart',editChart:'Edit Chart',chartTitle:'Chart Title',mqttTopic:'MQTT Topic',chartMode:'Mode',autoMode:'Auto Multi-Line',manualMode:'Custom Expression',expression:'Value Expression',expressionHint:'Use data for the JSON',fieldsFilter:'Fields Filter',fieldsFilterHint:'Comma-separated. Empty = show all numeric fields.',maxPoints:'Max Points',timeRange:'Time Range',allTime:'All',lineColor:'Color',yAxisLabel:'Y-axis Label',cancel:'Cancel',save:'Save',export:'Export CSV',noChartsTitle:'No Charts Yet',noChartsDesc:'Connect to MQTT, then create a chart.',orTest:'Or click <strong>Test Connection & Demo</strong> to see it live.',disconnected:'Disconnected',connecting:'Connecting',connected:'Connected',connectionFailed:'Connection failed',offline:'Offline, reconnecting',fields:'Fields',points:'Points',current:'Current',min:'Min',max:'Max',avg:'Avg',count:'Count',auto:'Auto',manual:'Manual',paused:'Paused',lastUpdate:'Last update',demoRunning:'Demo running',jsonPreview:'JSON Preview',jsonWaiting:'Waiting for messages...',limits:'Limits',upperLimit:'Upper',lowerLimit:'Lower',limitValue:'Value',limitColor:'Color',limitLabel:'Label',limitEnable:'Enable',dataPath:'Data Path (sub-object)',dataPathHint:'Select a sub-object if the JSON is nested',probeTopic:'Probe Topic',probe:'Probe',probeHint:'Enter topic, click probe to see JSON structure',probing:'Probing...',probeSuccess:'Data received, check JSON preview',probeFail:'No message in 5s',opcua:'OPC UA',modbus:'Modbus TCP',opcuaEndpoint:'Endpoint URL',opcuaSampling:'Sampling interval (ms)',opcuaNode:'Node NodeId',browse:'Browse',subscribe:'Subscribe',opcuaNodeHint:'Enter a NodeId and subscribe, or browse nodes (Objects node: i=85)',opcuaNodeHint2:'Subscribe nodes in the left OPC UA panel first',modbusHost:'Host',modbusPort:'Port',modbusUnit:'Unit ID',modbusPoll:'Poll interval (ms)',modbusAddress:'Address',modbusType:'Type',holding:'Holding register',inputReg:'Input register',modbusDatatype:'Data type',modbusLabel:'Label',modbusScale:'Scale',modbusUnitLabel:'Unit',addRegister:'Add register',dataSource:'Data source',modbusRegister:'Modbus register',modbusRegHint:'Add registers in the left Modbus panel first',modbusAddrHint:'0-based protocol address: manual 40001 = address 0; 40002 = address 1',noNodes:'No subscribed nodes yet, click Subscribe to add',noRegisters:'No registers yet, click Add',reconnecting:'Reconnecting…'}
 };
 let lang='en';
 const t=k=>(I18N[lang]||{})[k]||k;
 function applyLang(){try{document.querySelectorAll('[data-i18n]').forEach(e=>{const v=t(e.dataset.i18n);if(v==null)return;if(v.includes('<'))e.innerHTML=v;else e.textContent=v;});$('lang-toggle').textContent=lang==='zh'?'EN':'中';}catch(e){console.warn('lang:',e)}}
 
 /* ─── State ─── */
-const S={connected:false,connecting:false,charts:[],data:{},inst:{},maxId:null,maxInst:null,nextId:1,editId:null,lastJson:null,jsonCount:0,selectedId:null,lastPayloadByTopic:{},selectedJsonTopic:null,gridGap:12,panelH:{connection:null,json:null},msgRate:0,msgRateTimer:0,totalPoints:0};
+const S={connected:false,connecting:false,charts:[],data:{},inst:{},maxId:null,maxInst:null,nextId:1,editId:null,lastJson:null,jsonCount:0,selectedId:null,lastPayloadByTopic:{},selectedJsonTopic:null,gridGap:12,panelH:{connection:null,json:null},msgRate:0,msgRateTimer:0,totalPoints:0,opcua:{connected:false,connecting:false,endpoint:'',sampling:1000,nodes:[],browseResults:[],browseNode:'i=84'},modbus:{connected:false,connecting:false,host:'127.0.0.1',port:502,unitId:1,intervalMs:1000,registers:[]}};
 let dragSrc=null;
 
 /* ─── Toast system ─── */
@@ -69,8 +69,8 @@ let jsonPreviewTimer=null;
 function queueUp(id){if(document.hidden)return;uq.add(id);if(!rafId){rafId=requestAnimationFrame(()=>{uq.forEach(id=>_upd(id));uq.clear();rafId=null;if(S.maxId!==null)updBI();});}}
 
 /* ─── Storage ─── */
-function save(){try{const c=S.charts.map(c=>({id:c.id,title:c.title,topic:c.topic,mode:c.mode,expression:c.expression,maxPoints:c.maxPoints,color:c.color,yLabel:c.yLabel,paused:c.paused,fieldsFilter:c.fieldsFilter||[],timeRange:c.timeRange||DEFAULT_TIME_RANGE,h:c.h,limits:c.limits,subKey:c.subKey||'',hiddenFields:c.hiddenFields||[]}));localStorage.setItem(STORE_KEY,JSON.stringify({charts:c,nextId:S.nextId,broker:$('broker-url').value,lang,gridGap:S.gridGap,panelH:S.panelH}));}catch{}}
-function load(){try{const r=localStorage.getItem(STORE_KEY);if(!r)return;const c=JSON.parse(r);if(c.lang)lang=c.lang;if(c.broker)$('broker-url').value=c.broker;if(c.gridGap)S.gridGap=c.gridGap;if(c.panelH)S.panelH={...{connection:null,json:null},...c.panelH};if(c.charts)c.charts.forEach(ch=>{S.charts.push({...ch,paused:ch.paused||false,fieldsFilter:ch.fieldsFilter||[],timeRange:ch.timeRange||DEFAULT_TIME_RANGE,h:ch.h,limits:ch.limits||JSON.parse(JSON.stringify(DLIMITS)),subKey:ch.subKey||'',hiddenFields:ch.hiddenFields||[]});S.data[ch.id]={fields:{}};if(ch.id>=S.nextId)S.nextId=ch.id+1;});if(c.nextId)S.nextId=Math.max(S.nextId,c.nextId);}catch{}}
+function save(){try{const c=S.charts.map(c=>({id:c.id,title:c.title,topic:c.topic,source:c.source||'mqtt',mode:c.mode,expression:c.expression,maxPoints:c.maxPoints,color:c.color,yLabel:c.yLabel,paused:c.paused,fieldsFilter:c.fieldsFilter||[],timeRange:c.timeRange||DEFAULT_TIME_RANGE,h:c.h,limits:c.limits,subKey:c.subKey||'',hiddenFields:c.hiddenFields||[]}));localStorage.setItem(STORE_KEY,JSON.stringify({charts:c,nextId:S.nextId,broker:$('broker-url').value,lang,gridGap:S.gridGap,panelH:S.panelH,opcua:{endpoint:$('opcua-endpoint').value,sampling:+$('opcua-sampling').value||1000,nodes:S.opcua.nodes.map(n=>({nodeId:n.nodeId,displayName:n.displayName}))},modbus:{host:$('modbus-host').value,port:+$('modbus-port').value||502,unitId:+$('modbus-unit').value||1,intervalMs:+$('modbus-poll').value||1000,registers:S.modbus.registers}}));}catch{}}
+function load(){try{const r=localStorage.getItem(STORE_KEY);if(!r)return;const c=JSON.parse(r);if(c.lang)lang=c.lang;if(c.broker)$('broker-url').value=c.broker;if(c.gridGap)S.gridGap=c.gridGap;if(c.panelH)S.panelH={...{connection:null,json:null},...c.panelH};if(c.opcua){S.opcua.endpoint=c.opcua.endpoint||'';S.opcua.sampling=c.opcua.sampling||1000;S.opcua.nodes=(c.opcua.nodes||[]).map(n=>({...n,value:null,quality:'',timestamp:''}));}if(c.modbus){S.modbus.host=c.modbus.host||'127.0.0.1';S.modbus.port=c.modbus.port||502;S.modbus.unitId=c.modbus.unitId==null?1:c.modbus.unitId;S.modbus.intervalMs=c.modbus.intervalMs||1000;S.modbus.registers=(c.modbus.registers||[]).map(r=>({...r,value:null,timestamp:''}));}if(c.charts)c.charts.forEach(ch=>{S.charts.push({...ch,source:ch.source||'mqtt',paused:ch.paused||false,fieldsFilter:ch.fieldsFilter||[],timeRange:ch.timeRange||DEFAULT_TIME_RANGE,h:ch.h,limits:ch.limits||JSON.parse(JSON.stringify(DLIMITS)),subKey:ch.subKey||'',hiddenFields:ch.hiddenFields||[]});S.data[ch.id]={fields:{}};if(ch.id>=S.nextId)S.nextId=ch.id+1;});if(c.nextId)S.nextId=Math.max(S.nextId,c.nextId);}catch{}}
 
 function applyGridGap(){const c=$('charts-container');if(c)c.style.gap=S.gridGap+'px';}
 
@@ -79,7 +79,7 @@ window.onerror=(m,s,l,c,e)=>{console.error('GLOBAL:',m,e);try{toast('Error: '+m,
 document.addEventListener('DOMContentLoaded',()=>{
   try{
   if(typeof Chart==='undefined'){document.body.innerHTML=`<div style="display:flex;align-items:center;justify-content:center;height:100vh;background:#0b0f17;color:#ef4444;font-family:sans-serif;flex-direction:column;gap:12px"><h2>Chart.js failed to load</h2><p style="color:#94a3b8;font-size:13px">Check network connection or reload</p></div>`;return;}
-  load();setupEv();applyLang();renderGrid();setupMQTT();setupPanelResizers();
+  load();setupEv();applyLang();renderGrid();setupMQTT();setupOPCUA();setupModbus();restoreSourceForms();setupPanelResizers();
   applyGridGap();
   applyPanelHeights();
   setInterval(pruneAll,5000);
@@ -188,6 +188,174 @@ function setupMQTT(){
     S.charts.forEach(ch=>{if(ch.topic===topic&&!ch.paused)enqueueMsg(ch,payload);});
   });
   window.mqttAPI.onStatus(({status,msg})=>onStatus(status,msg));
+}
+
+/* ─── OPC UA + Modbus: feed any numeric source into the same chart engine ───
+   Each OPC UA node / Modbus register becomes a virtual "topic":
+   opcua:<nodeId> / modbus:<label>, with a { value } payload. Charts
+   match on ch.topic exactly like MQTT, so auto mode, fieldsFilter,
+   limits, BI view and CSV export all work unchanged. */
+function feedValue(key, value) {
+  if (typeof value !== 'number' || isNaN(value)) return;
+  const payload = { value };
+  S.lastPayloadByTopic[key] = payload;
+  S.charts.forEach((ch) => { if (ch.topic === key && !ch.paused) enqueueMsg(ch, payload); });
+}
+
+/* ─── OPC UA ─── */
+function setupOPCUA() {
+  window.opcuaAPI.onValue((ev) => {
+    const node = S.opcua.nodes.find((n) => n.nodeId === ev.nodeId);
+    if (node) { node.value = ev.value; node.quality = ev.quality || ''; node.timestamp = ev.timestamp || ''; renderOpcuaNodes(); }
+    feedValue('opcua:' + ev.nodeId, ev.value);
+  });
+  window.opcuaAPI.onStatus(({ status, message }) => onOpcuaStatus(status, message));
+}
+function onOpcuaStatus(status, message) {
+  S.opcua.connecting = false; $('opcua-connect-btn').disabled = false;
+  const st = $('opcua-status-text');
+  switch (status) {
+    case 'connected':
+      S.opcua.connected = true; $('opcua-disconnect-btn').disabled = false;
+      st.textContent = t('connected'); st.style.color = 'var(--success)';
+      resubAllOpcua();
+      break;
+    case 'disconnected':
+      S.opcua.connected = false; $('opcua-disconnect-btn').disabled = true;
+      st.textContent = t('disconnected'); st.style.color = 'var(--text-3)';
+      break;
+    case 'offline': st.textContent = t('offline'); st.style.color = 'var(--warning)'; break;
+    case 'reconnecting': st.textContent = t('reconnecting'); st.style.color = 'var(--warning)'; break;
+    case 'error': st.textContent = t('connectionFailed') + (message ? ': ' + message : ''); st.style.color = 'var(--error)'; break;
+  }
+}
+async function doOpcuaConnect() {
+  const url = $('opcua-endpoint').value.trim(); if (!url) return;
+  const st = $('opcua-status-text'); st.textContent = t('connecting'); st.style.color = 'var(--warning)';
+  $('opcua-connect-btn').disabled = true; S.opcua.connecting = true; save();
+  const r = await window.opcuaAPI.connect({ endpointUrl: url, samplingInterval: +$('opcua-sampling').value || 1000 });
+  if (!r.success) { S.opcua.connecting = false; $('opcua-connect-btn').disabled = false; st.textContent = t('connectionFailed') + (r.error ? ': ' + r.error : ''); st.style.color = 'var(--error)'; toast(t('connectionFailed'), 'error'); }
+  else toast(t('connected'), 'success');
+}
+function resubAllOpcua() {
+  const si = +$('opcua-sampling').value || 1000;
+  S.opcua.nodes.forEach((n) => window.opcuaAPI.subscribe({ nodeId: n.nodeId, samplingInterval: si, displayName: n.displayName }));
+}
+async function browseOpcua() {
+  if (!S.opcua.connected) { toast(lang === 'zh' ? '请先连接 OPC UA' : 'Connect OPC UA first', 'warn'); return; }
+  const nodeId = $('opcua-nodeid').value.trim() || 'i=84';
+  const r = await window.opcuaAPI.browse(nodeId);
+  if (!r.success) { toast(r.error || 'browse failed', 'error'); return; }
+  S.opcua.browseResults = r.references || []; S.opcua.browseNode = r.nodeId;
+  renderOpcuaBrowse();
+}
+function renderOpcuaBrowse() {
+  const el = $('opcua-browse'); if (!el) return;
+  if (!S.opcua.browseResults.length) { el.innerHTML = ''; return; }
+  el.innerHTML = `<div class="src-head">${esc(S.opcua.browseNode)}</div>` + S.opcua.browseResults.map((r) => {
+    const isVar = r.nodeClass === 2;
+    return `<div class="src-row clickable" onclick="browseInto('${escJs(r.nodeId)}',${isVar})"><span class="src-cls">${esc(r.nodeClassName)}</span><span class="src-name">${esc(r.displayName || r.browseName)}</span><span class="src-id">${esc(r.nodeId)}</span></div>`;
+  }).join('');
+}
+function browseInto(nodeId, isVar) {
+  $('opcua-nodeid').value = nodeId;
+  if (!isVar) browseOpcua();
+}
+async function subscribeOpcua() {
+  if (!S.opcua.connected) { toast(lang === 'zh' ? '请先连接 OPC UA' : 'Connect OPC UA first', 'warn'); return; }
+  const nodeId = $('opcua-nodeid').value.trim();
+  if (!nodeId) { toast(lang === 'zh' ? '请输入 NodeId' : 'Enter a NodeId', 'warn'); return; }
+  const displayName = nodeId.split(';').pop().replace(/^s=/, '');
+  const r = await window.opcuaAPI.subscribe({ nodeId, samplingInterval: +$('opcua-sampling').value || 1000, displayName });
+  if (!r.success) { toast(r.error || 'subscribe failed', 'error'); return; }
+  if (!S.opcua.nodes.some((n) => n.nodeId === nodeId)) S.opcua.nodes.push({ nodeId, displayName, value: null, quality: '', timestamp: '' });
+  renderOpcuaNodes(); save();
+}
+async function unsubscribeOpcua(nodeId) {
+  await window.opcuaAPI.unsubscribe(nodeId);
+  S.opcua.nodes = S.opcua.nodes.filter((n) => n.nodeId !== nodeId);
+  renderOpcuaNodes(); save();
+}
+function renderOpcuaNodes() {
+  const el = $('opcua-nodes'); if (!el) return;
+  if (!S.opcua.nodes.length) { el.innerHTML = `<div class="src-empty">${t('noNodes')}</div>`; return; }
+  el.innerHTML = S.opcua.nodes.map((n) => `<div class="src-row"><span class="src-name">${esc(n.displayName)}</span><span class="src-val">${n.value == null ? '—' : fmt(n.value)}</span><button class="src-x" onclick="unsubscribeOpcua('${escJs(n.nodeId)}')" title="Unsubscribe">✕</button></div><div class="src-sub">${esc(n.nodeId)}${n.quality ? ' · ' + esc(n.quality) : ''}</div>`).join('');
+}
+
+/* ─── Modbus TCP ─── */
+function setupModbus() {
+  window.modbusAPI.onValues(({ values }) => {
+    (values || []).forEach((v) => {
+      const reg = S.modbus.registers.find((r) => r.key === v.key);
+      if (reg) { reg.value = v.value; reg.timestamp = v.timestamp || ''; }
+      feedValue('modbus:' + v.label, v.value);
+    });
+    renderModbusRegisters();
+  });
+  window.modbusAPI.onStatus(({ status, message }) => onModbusStatus(status, message));
+  window.modbusAPI.onRegisterError(({ label, error }) => { console.warn('modbus register:', label, error); });
+}
+function onModbusStatus(status, message) {
+  S.modbus.connecting = false; $('modbus-connect-btn').disabled = false;
+  const st = $('modbus-status-text');
+  switch (status) {
+    case 'connected':
+      S.modbus.connected = true; $('modbus-disconnect-btn').disabled = false;
+      st.textContent = t('connected'); st.style.color = 'var(--success)';
+      restartModbusPolling();
+      break;
+    case 'disconnected':
+      S.modbus.connected = false; $('modbus-disconnect-btn').disabled = true;
+      st.textContent = t('disconnected'); st.style.color = 'var(--text-3)';
+      break;
+    case 'offline': st.textContent = t('offline'); st.style.color = 'var(--warning)'; break;
+    case 'error': st.textContent = t('connectionFailed') + (message ? ': ' + message : ''); st.style.color = 'var(--error)'; break;
+  }
+}
+async function doModbusConnect() {
+  const host = $('modbus-host').value.trim() || '127.0.0.1';
+  const port = +$('modbus-port').value || 502;
+  const unitId = +$('modbus-unit').value || 1;
+  const st = $('modbus-status-text'); st.textContent = t('connecting'); st.style.color = 'var(--warning)';
+  $('modbus-connect-btn').disabled = true; S.modbus.connecting = true; save();
+  const r = await window.modbusAPI.connect({ host, port, unitId });
+  if (!r.success) { S.modbus.connecting = false; $('modbus-connect-btn').disabled = false; st.textContent = t('connectionFailed') + (r.error ? ': ' + r.error : ''); st.style.color = 'var(--error)'; toast(t('connectionFailed'), 'error'); }
+  else toast(t('connected'), 'success');
+}
+function restartModbusPolling() {
+  if (!S.modbus.connected) return;
+  window.modbusAPI.start({ registers: S.modbus.registers, intervalMs: +$('modbus-poll').value || 1000 });
+}
+function addModbusRegister() {
+  const label = $('modbus-label').value.trim();
+  const address = +$('modbus-address').value;
+  if (!label) { toast(lang === 'zh' ? '请输入标签' : 'Enter a label', 'warn'); return; }
+  if (isNaN(address) || address < 0 || address > 65535) { toast(lang === 'zh' ? '地址范围 0–65535' : 'Address range 0–65535', 'warn'); return; }
+  if (S.modbus.registers.some((r) => r.key === label)) { toast(lang === 'zh' ? '标签已存在' : 'Label already exists', 'warn'); return; }
+  const reg = { key: label, label, address, regType: $('modbus-type').value, datatype: $('modbus-datatype').value, scale: +$('modbus-scale').value || 1, unit: $('modbus-unit-label').value.trim(), value: null, timestamp: '' };
+  S.modbus.registers.push(reg);
+  $('modbus-label').value = ''; $('modbus-address').value = '';
+  renderModbusRegisters(); save();
+  if (S.modbus.connected) restartModbusPolling();
+}
+function removeModbusRegister(key) {
+  S.modbus.registers = S.modbus.registers.filter((r) => r.key !== key);
+  renderModbusRegisters(); save();
+  if (S.modbus.connected) restartModbusPolling();
+}
+function renderModbusRegisters() {
+  const el = $('modbus-registers'); if (!el) return;
+  if (!S.modbus.registers.length) { el.innerHTML = `<div class="src-empty">${t('noRegisters')}</div>`; return; }
+  el.innerHTML = S.modbus.registers.map((r) => `<div class="src-row"><span class="src-cls">${r.regType === 'input' ? 'IN' : 'HOLD'}</span><span class="src-name">${esc(r.label)}</span><span class="src-val">${r.value == null ? '—' : fmt(r.value) + (r.unit ? ' ' + esc(r.unit) : '')}</span><button class="src-x" onclick="removeModbusRegister('${escJs(r.key)}')" title="Remove">✕</button></div><div class="src-sub">${esc(r.datatype)} · ${lang === 'zh' ? '地址' : 'addr'} ${r.address} · ×${r.scale}</div>`).join('');
+}
+function restoreSourceForms() {
+  if (S.opcua.endpoint) $('opcua-endpoint').value = S.opcua.endpoint;
+  if (S.opcua.sampling) $('opcua-sampling').value = S.opcua.sampling;
+  if (S.modbus.host) $('modbus-host').value = S.modbus.host;
+  if (S.modbus.port) $('modbus-port').value = S.modbus.port;
+  if (S.modbus.unitId != null) $('modbus-unit').value = S.modbus.unitId;
+  if (S.modbus.intervalMs) $('modbus-poll').value = S.modbus.intervalMs;
+  renderOpcuaNodes(); renderModbusRegisters();
 }
 
 function escJs(s){return esc(s).replace(/'/g,"\\'")}
@@ -305,6 +473,16 @@ function setupEv(){
   $('connect-btn').onclick=doConnect;
   $('disconnect-btn').onclick=async()=>{window.mqttAPI.disconnect();};
   $('probe-btn').onclick=probeTopic;
+  $('opcua-connect-btn').onclick=doOpcuaConnect;
+  $('opcua-disconnect-btn').onclick=async()=>{window.opcuaAPI.disconnect();};
+  $('opcua-browse-btn').onclick=browseOpcua;
+  $('opcua-sub-btn').onclick=subscribeOpcua;
+  $('opcua-nodeid').addEventListener('keydown',e=>{if(e.key==='Enter')subscribeOpcua();});
+  $('modbus-connect-btn').onclick=doModbusConnect;
+  $('modbus-disconnect-btn').onclick=async()=>{window.modbusAPI.disconnect();};
+  $('modbus-add-btn').onclick=addModbusRegister;
+  $('modbus-label').addEventListener('keydown',e=>{if(e.key==='Enter')addModbusRegister();});
+  $('chart-source').onchange=onSourceChange;
   $('probe-topic').addEventListener('keydown',e=>{if(e.key==='Enter')probeTopic();});
   $('add-chart-btn').onclick=()=>openModal();
   $('empty-add-btn').onclick=()=>openModal();
@@ -356,8 +534,8 @@ async function doConnect(){
   if(!r.success){S.connecting=false;$('connect-btn').disabled=false;$('status-dot').className='status-dot err';st.textContent=t('connectionFailed')+(r.error?': '+r.error:'');st.style.color='var(--error)';toast(t('connectionFailed'),'error');}
   else toast(t('connected'),'success');
 }
-function subAll(){const ts=new Set();S.charts.forEach(c=>{if(c.topic)ts.add(c.topic);});ts.forEach(tp=>window.mqttAPI.subscribe(tp));}
-function unsubIfNeeded(topic){if(!S.charts.some(c=>c.topic===topic))window.mqttAPI.unsubscribe(topic);}
+function subAll(){const ts=new Set();S.charts.forEach(c=>{if(c.topic&&(c.source||'mqtt')==='mqtt')ts.add(c.topic);});ts.forEach(tp=>window.mqttAPI.subscribe(tp));}
+function unsubIfNeeded(topic){if(topic.startsWith('opcua:')||topic.startsWith('modbus:'))return;if(!S.charts.some(c=>c.topic===topic))window.mqttAPI.unsubscribe(topic);}
 
 /* ─── Data Processing ─── */
 function processMsg(ch,payload){
@@ -434,10 +612,10 @@ function stats(pts){
 function addChart(cfg){
   const id=S.nextId++;
   const ff=Array.isArray(cfg.fieldsFilter)?cfg.fieldsFilter.filter(Boolean):(cfg.fieldsFilter||'').split(',').map(s=>s.trim()).filter(Boolean);
-  const ch={id,paused:false,title:cfg.title||`Chart ${id}`,topic:cfg.topic||'',mode:cfg.mode||'auto',expression:cfg.expression||'data.value',maxPoints:+cfg.maxPoints||10000,color:cfg.color||PALETTE[(S.charts.length)%PALETTE.length],yLabel:cfg.yLabel||'',fieldsFilter:ff,timeRange:cfg.timeRange||DEFAULT_TIME_RANGE,h:null,limits:JSON.parse(JSON.stringify(DLIMITS)),subKey:cfg.subKey||'',hiddenFields:cfg.hiddenFields||[]};
+  const ch={id,paused:false,title:cfg.title||`Chart ${id}`,topic:cfg.topic||'',source:cfg.source||'mqtt',mode:cfg.mode||'auto',expression:cfg.expression||'data.value',maxPoints:+cfg.maxPoints||10000,color:cfg.color||PALETTE[(S.charts.length)%PALETTE.length],yLabel:cfg.yLabel||'',fieldsFilter:ff,timeRange:cfg.timeRange||DEFAULT_TIME_RANGE,h:null,limits:JSON.parse(JSON.stringify(DLIMITS)),subKey:cfg.subKey||'',hiddenFields:cfg.hiddenFields||[]};
   S.charts.push(ch);S.data[id]={fields:{}};
   renderGrid();
-  if(S.connected&&ch.topic)window.mqttAPI.subscribe(ch.topic);
+  if(S.connected&&ch.topic&&ch.source==='mqtt')window.mqttAPI.subscribe(ch.topic);
   save();return ch;
 }
 function recycleData(id){const d=S.data[id];if(!d)return;for(const f in d.fields){const a=d.fields[f];while(a.length){const p=a.pop();if(p)recyclePt(p);}}}
@@ -500,10 +678,16 @@ function renderGrid(){
   });
 }
 
+function topicLabel(ch){
+  if(ch.source==='opcua')return 'OPC UA · '+ch.topic.replace(/^opcua:/,'');
+  if(ch.source==='modbus')return 'Modbus · '+ch.topic.replace(/^modbus:/,'');
+  return ch.topic+(ch.subKey?' / '+ch.subKey:'');
+}
+
 function createCard(ch){
   const card=document.createElement('div');
   card.className='card';card.dataset.cid=ch.id;card.draggable=true;
-  card.innerHTML=`<div class="card-head"><span class="card-title" id="ct-${ch.id}" ondblclick="renameChart(${ch.id})" title="Double-click to rename">${esc(ch.title)}</span><span class="card-topic">${esc(ch.topic)}${ch.subKey?' / '+esc(ch.subKey):''}</span><select class="time-sel" onchange="setTimeRange(${ch.id},this.value)" title="Time range">${Object.keys(TIME_RANGES).map(r=>`<option value="${r}"${ch.timeRange===r?' selected':''}>${r}</option>`).join('')}</select><div class="card-acts"><button class="act limit" onclick="event.stopPropagation();toggleLimits(${ch.id})" title="Limits">⫧</button><button class="act pause" onclick="togglePause(${ch.id})" title="Pause">${ch.paused?'▶':'⏸'}</button><button class="act max" onclick="openBI(${ch.id})" title="Maximize">⛶</button><button class="act del" onclick="removeChart(${ch.id})" title="Delete">✕</button></div></div><div class="card-body"><canvas id="cv-${ch.id}"></canvas><div class="limit-popover" id="lp-${ch.id}"></div></div><div class="card-legend" id="lg-${ch.id}"></div><div class="card-fields" id="cf-${ch.id}"></div><div class="card-resize"></div>`;
+  card.innerHTML=`<div class="card-head"><span class="card-title" id="ct-${ch.id}" ondblclick="renameChart(${ch.id})" title="Double-click to rename">${esc(ch.title)}</span><span class="card-topic">${esc(topicLabel(ch))}</span><select class="time-sel" onchange="setTimeRange(${ch.id},this.value)" title="Time range">${Object.keys(TIME_RANGES).map(r=>`<option value="${r}"${ch.timeRange===r?' selected':''}>${r}</option>`).join('')}</select><div class="card-acts"><button class="act limit" onclick="event.stopPropagation();toggleLimits(${ch.id})" title="Limits">⫧</button><button class="act pause" onclick="togglePause(${ch.id})" title="Pause">${ch.paused?'▶':'⏸'}</button><button class="act max" onclick="openBI(${ch.id})" title="Maximize">⛶</button><button class="act del" onclick="removeChart(${ch.id})" title="Delete">✕</button></div></div><div class="card-body"><canvas id="cv-${ch.id}"></canvas><div class="limit-popover" id="lp-${ch.id}"></div></div><div class="card-legend" id="lg-${ch.id}"></div><div class="card-fields" id="cf-${ch.id}"></div><div class="card-resize"></div>`;
   // Click to select chart (not when clicking buttons/selects/legend)
   card.addEventListener('click',e=>{if(e.target.closest('button')||e.target.closest('select')||e.target.closest('.legend-item')||e.target.closest('.ft-chip')||e.target.isContentEditable)return;selectChart(ch.id);});
   card.addEventListener('dragstart',e=>{if(e.target.closest('.card-resize')||e.target.isContentEditable){e.preventDefault();return;}dragSrc=ch.id;card.classList.add('dragging');e.dataTransfer.effectAllowed='move';const g=card.cloneNode(true);g.className='card drag-ghost';g.style.width=card.offsetWidth+'px';document.body.appendChild(g);e.dataTransfer.setDragImage(g,0,0);setTimeout(()=>document.body.removeChild(g),0);});
@@ -829,13 +1013,38 @@ function exportCSV(){
 }
 
 /* ─── Modal ─── */
+function onSourceChange(){
+  const src=$('chart-source').value;
+  const isM=$('chart-mode').value==='manual';
+  $('topic-group').style.display=src==='mqtt'?'':'none';
+  $('subkey-group').style.display=src==='mqtt'?'':'none';
+  $('opcua-node-group').style.display=src==='opcua'?'':'none';
+  $('modbus-reg-group').style.display=src==='modbus'?'':'none';
+  $('mode-group').style.display=src==='mqtt'?'':'none';
+  $('expression-group').style.display=(src==='mqtt'&&isM)?'':'none';
+  $('color-group').style.display=(src==='mqtt'&&isM)?'':'none';
+  $('fields-filter-group').style.display=(src==='mqtt'&&!isM)?'':'none';
+  if(src==='opcua')populateOpcuaNodeSelect();
+  if(src==='modbus')populateModbusRegSelect();
+}
+function populateOpcuaNodeSelect(){
+  const sel=$('chart-opcua-node');if(!sel)return;
+  if(!S.opcua.nodes.length){sel.innerHTML=`<option value="">${lang==='zh'?'暂无订阅节点':'No subscribed nodes'}</option>`;return;}
+  sel.innerHTML=S.opcua.nodes.map(n=>`<option value="${esc(n.nodeId)}">${esc(n.displayName)} (${esc(n.nodeId)})</option>`).join('');
+}
+function populateModbusRegSelect(){
+  const sel=$('chart-modbus-reg');if(!sel)return;
+  if(!S.modbus.registers.length){sel.innerHTML=`<option value="">${lang==='zh'?'暂无寄存器':'No registers'}</option>`;return;}
+  sel.innerHTML=S.modbus.registers.map(r=>`<option value="${esc(r.label)}">${esc(r.label)} · ${esc(r.datatype)} · ${lang==='zh'?'地址':'addr'} ${r.address}</option>`).join('');
+}
 function openModal(editId){
   S.editId=editId||null;
   $('modal-title').textContent=editId?t('editChart'):t('addChart');
-  const isM=editId?(S.charts.find(c=>c.id===editId)?.mode==='manual'):false;
-  if(editId){const c=S.charts.find(c=>c.id===editId);if(c){$('chart-title').value=c.title;$('chart-topic').value=c.topic;$('chart-mode').value=c.mode;$('chart-expression').value=c.expression;$('chart-maxpoints').value=c.maxPoints;$('chart-color').value=c.color;$('chart-ylabel').value=c.yLabel||'';$('chart-timerange').value=c.timeRange||DEFAULT_TIME_RANGE;populateSubKeys(c.topic,c.subKey||'');populateFieldChecklist(c.topic,c.subKey||'',c.fieldsFilter||[]);}}
-  else{$('chart-title').value='';$('chart-topic').value=S.selectedJsonTopic||'';$('chart-mode').value='auto';$('chart-expression').value='data.value';$('chart-maxpoints').value='10000';$('chart-color').value=PALETTE[S.charts.length%PALETTE.length];$('chart-ylabel').value='';$('chart-timerange').value=DEFAULT_TIME_RANGE;populateSubKeys(S.selectedJsonTopic||'','');populateFieldChecklist(S.selectedJsonTopic||'','',[]);}
-  $('expression-group').style.display=isM?'':'none';$('color-group').style.display=isM?'':'none';$('fields-filter-group').style.display=isM?'none':'';
+  if(editId){const c=S.charts.find(c=>c.id===editId);if(c){$('chart-title').value=c.title;$('chart-source').value=c.source||'mqtt';$('chart-topic').value=c.topic;$('chart-mode').value=c.mode;$('chart-expression').value=c.expression;$('chart-maxpoints').value=c.maxPoints;$('chart-color').value=c.color;$('chart-ylabel').value=c.yLabel||'';$('chart-timerange').value=c.timeRange||DEFAULT_TIME_RANGE;populateSubKeys(c.topic,c.subKey||'');populateFieldChecklist(c.topic,c.subKey||'',c.fieldsFilter||[]);}}
+  else{$('chart-title').value='';$('chart-source').value='mqtt';$('chart-topic').value=S.selectedJsonTopic||'';$('chart-mode').value='auto';$('chart-expression').value='data.value';$('chart-maxpoints').value='10000';$('chart-color').value=PALETTE[S.charts.length%PALETTE.length];$('chart-ylabel').value='';$('chart-timerange').value=DEFAULT_TIME_RANGE;populateSubKeys(S.selectedJsonTopic||'','');populateFieldChecklist(S.selectedJsonTopic||'','',[]);}
+  onSourceChange();
+  // Restore the saved node/register when editing a non-MQTT chart.
+  if(editId){const c=S.charts.find(c=>c.id===editId);if(c){if(c.source==='opcua')$('chart-opcua-node').value=c.topic.replace(/^opcua:/,'');if(c.source==='modbus')$('chart-modbus-reg').value=c.topic.replace(/^modbus:/,'');}}
   $('modal-overlay').classList.remove('hidden');setTimeout(()=>$('chart-title').focus(),80);
 }
 function populateSubKeys(topic,selected){
@@ -884,9 +1093,21 @@ function filterFieldChecklist(q){
 }
 function closeModal(){$('modal-overlay').classList.add('hidden');S.editId=null;}
 function saveChart(){
-  // Read selected fields from checklist
-  const checkedFields=[...document.querySelectorAll('#field-checklist input[type=checkbox]:checked')].map(cb=>cb.value).filter(Boolean);
-  const cfg={title:$('chart-title').value.trim()||'Untitled',topic:$('chart-topic').value.trim(),mode:$('chart-mode').value,expression:$('chart-expression').value.trim()||'data.value',maxPoints:+$('chart-maxpoints').value||10000,color:$('chart-color').value,yLabel:$('chart-ylabel').value.trim(),fieldsFilter:checkedFields,timeRange:$('chart-timerange').value,subKey:$('chart-subkey').value};
+  const src=$('chart-source').value;
+  let topic='',subKey='',checkedFields=[];
+  if(src==='mqtt'){
+    checkedFields=[...document.querySelectorAll('#field-checklist input[type=checkbox]:checked')].map(cb=>cb.value).filter(Boolean);
+    topic=$('chart-topic').value.trim();subKey=$('chart-subkey').value;
+  }else if(src==='opcua'){
+    const nodeId=$('chart-opcua-node').value;
+    if(!nodeId){toast(lang==='zh'?'请先订阅 OPC UA 节点':'Subscribe an OPC UA node first','warn');return;}
+    topic='opcua:'+nodeId;checkedFields=['value'];
+  }else{
+    const label=$('chart-modbus-reg').value;
+    if(!label){toast(lang==='zh'?'请先添加 Modbus 寄存器':'Add a Modbus register first','warn');return;}
+    topic='modbus:'+label;checkedFields=['value'];
+  }
+  const cfg={title:$('chart-title').value.trim()||'Untitled',topic,source:src,mode:src==='mqtt'?$('chart-mode').value:'auto',expression:$('chart-expression').value.trim()||'data.value',maxPoints:+$('chart-maxpoints').value||10000,color:$('chart-color').value,yLabel:$('chart-ylabel').value.trim(),fieldsFilter:checkedFields,timeRange:$('chart-timerange').value,subKey};
   if(!cfg.topic){toast(t('mqttTopic')+' required','error');return;}
   if(cfg.mode==='auto'&&!checkedFields.length){toast(lang==='zh'?'请至少选择一个字段':'Select at least one field','warn');return;}
   if(S.editId){const i=S.charts.findIndex(c=>c.id===S.editId);if(i!==-1){const oldTopic=S.charts[i].topic,oldSub=S.charts[i].subKey,oldFF=S.charts[i].fieldsFilter.join(',');Object.assign(S.charts[i],cfg);if(S.inst[S.editId]){S.inst[S.editId].destroy();delete S.inst[S.editId];}if(oldTopic!==cfg.topic||oldSub!==cfg.subKey||oldFF!==checkedFields.join(',')){recycleData(S.editId);S.data[S.editId]={fields:{}};}renderGrid();}}
@@ -899,7 +1120,7 @@ function $(id){return document.getElementById(id);}
 function esc(s){const d=document.createElement('div');d.textContent=s==null?'':s;return d.innerHTML;}
 function fmt(n){if(n==null||n==='—')return'—';if(Number.isInteger(n))return n.toLocaleString();return(+n).toFixed(2);}
 function togglePanel(el){el.classList.toggle('collapsed');}
-window.removeChart=removeChart;window.togglePause=togglePause;window.openBI=openBI;window.togglePanel=togglePanel;window.toggleLine=toggleLine;window.setTimeRange=setTimeRange;window.toggleField=toggleField;window.selectChart=selectChart;window.renameChart=renameChart;window.selectJsonTopic=selectJsonTopic;window.toggleLimits=toggleLimits;window.setLimit=setLimit;window.toggleFieldByPath=toggleFieldByPath;window.filterFieldChecklist=filterFieldChecklist;
+window.removeChart=removeChart;window.togglePause=togglePause;window.openBI=openBI;window.togglePanel=togglePanel;window.toggleLine=toggleLine;window.setTimeRange=setTimeRange;window.toggleField=toggleField;window.selectChart=selectChart;window.renameChart=renameChart;window.selectJsonTopic=selectJsonTopic;window.toggleLimits=toggleLimits;window.setLimit=setLimit;window.toggleFieldByPath=toggleFieldByPath;window.filterFieldChecklist=filterFieldChecklist;window.browseInto=browseInto;window.unsubscribeOpcua=unsubscribeOpcua;window.removeModbusRegister=removeModbusRegister;
 
 /* Quick-add chart for a single field from JSON preview */
 function quickAddField(topic,fieldPath,suggestedSubKey){

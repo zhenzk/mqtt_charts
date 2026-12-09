@@ -1,12 +1,16 @@
 {
   "name": "mqtt-line-chart",
-  "version": "1.0.1",
-  "description": "MQTT JSON Line Chart Dashboard - Real-time data visualization desktop tool",
+  "version": "1.1.0",
+  "description": "MQTT / OPC UA / Modbus TCP real-time chart dashboard — no-install desktop tool for live IoT data visualization",
   "author": "zhenzk",
   "main": "main.js",
   "scripts": {
     "start": "electron .",
-    "build": "electron-builder --win --config"
+    "postinstall": "node scripts/bundle-opcua.mjs",
+    "test": "node test-opcua.js && node test-modbus.js",
+    "test:opcua": "node test-opcua.js",
+    "test:modbus": "node test-modbus.js",
+    "build": "electron-builder --win --publish never"
   },
   "build": {
     "appId": "com.mqtt-line-chart.app",
@@ -17,7 +21,10 @@
     },
     "icon": "build/icon.png",
     "win": {
-      "target": ["nsis", "portable"],
+      "target": [
+        "nsis",
+        "portable"
+      ],
       "signAndEditExecutable": false,
       "certificateSubjectName": null
     },
@@ -30,13 +37,25 @@
       "artifactName": "${productName} ${version} Portable.exe"
     }
   },
-  "keywords": ["mqtt", "chart", "dashboard", "realtime", "electron"],
+  "keywords": [
+    "mqtt",
+    "opcua",
+    "modbus",
+    "chart",
+    "dashboard",
+    "realtime",
+    "electron"
+  ],
   "license": "MIT",
   "dependencies": {
-    "mqtt": "^5.10.0"
+    "jsmodbus": "^5.0.0",
+    "mqtt": "^5.10.0",
+    "node-opcua": "^2.192.0",
+    "proper-lockfile": "^4.1.2"
   },
   "devDependencies": {
     "electron": "^33.0.0",
-    "electron-builder": "^25.0.0"
+    "electron-builder": "^25.0.0",
+    "esbuild": "^0.28.2"
   }
 }

@@ -380,3 +380,19 @@ html,body{height:100%;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','P
 
 /* ─── Reduced motion ─── */
 @media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
+/* ─── OPC UA / Modbus source lists (v1.1.0) ─── */
+.nav-sec-ltd{max-height:340px}
+.src-list{margin-top:8px;display:flex;flex-direction:column;gap:2px}
+.src-row{display:flex;align-items:center;gap:6px;padding:4px 6px;border-radius:4px;font-size:11px;cursor:default}
+.src-row:hover{background:var(--surface-2)}
+.src-row.clickable{cursor:pointer}
+.src-cls{font-size:9px;padding:1px 5px;border-radius:3px;background:var(--accent-soft);color:var(--accent);font-weight:600;flex-shrink:0}
+.src-name{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.src-id{font-size:9px;color:var(--text-4);font-family:monospace;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:110px}
+.src-val{font-weight:600;font-variant-numeric:tabular-nums;flex-shrink:0}
+.src-sub{font-size:9px;color:var(--text-4);font-family:monospace;padding:0 6px 4px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.src-head{font-size:10px;color:var(--text-3);font-family:monospace;padding:4px 6px 2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.src-empty{font-size:10px;color:var(--text-4);text-align:center;padding:6px 0}
+.src-x{background:none;border:none;color:var(--text-4);cursor:pointer;font-size:11px;padding:0 2px;flex-shrink:0}
+.src-x:hover{color:var(--error)}

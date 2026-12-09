@@ -1,9 +1,13 @@
 const { app, BrowserWindow, ipcMain, Menu } = require('electron');
 const path = require('path');
 const mqtt = require('mqtt');
+const OpcuaClient = require('./opcua-client');
+const ModbusClient = require('./modbus-client');
 
 let mainWindow;
 let mqttClient = null;
+let opcuaClient = null;
+let modbusClient = null;
 let demoTimer = null;
 const DEMO_TOPIC = 'mqtt-charts/demo';
 
@@ -30,6 +34,11 @@ function createWindow() {
   mainWindow.webContents.on('before-input-event', (e, input) => {
     if (input.key === 'F12') mainWindow.webContents.toggleDevTools();
   });
+
+  // Dev smoke probe (MQTT_CHARTS_PROBE=1 only): boots demo OPC UA +
+  // Modbus servers, drives the real UI (connect/subscribe/poll/charts),
+  // logs a PROBE JSON line and quits. Not used in normal runs.
+  if (process.env.MQTT_CHARTS_PROBE === '1') runProbe(mainWindow);
 }
 
 /* ─── Window controls ─── */
@@ -47,7 +56,71 @@ app.whenReady().then(() => {
 app.on('window-all-closed', () => {
   stopDemo();
   if (mqttClient) mqttClient.end(true);
+  if (opcuaClient) opcuaClient.disconnect().catch(() => {});
+  if (modbusClient) modbusClient.disconnect().catch(() => {});
   if (process.platform !== 'darwin') app.quit();
+});
+
+function sendToRenderer(channel, data) {
+  if (mainWindow && !mainWindow.isDestroyed()) mainWindow.webContents.send(channel, data);
+}
+
+/* ─── OPC UA ─── */
+ipcMain.handle('opcua:connect', async (_event, cfg) => {
+  if (!opcuaClient) {
+    opcuaClient = new OpcuaClient((ev) => {
+      if (ev.type === 'status') sendToRenderer('opcua:status', ev);
+      if (ev.type === 'value') sendToRenderer('opcua:value', ev);
+    });
+  }
+  return opcuaClient.connect(cfg.endpointUrl, { samplingInterval: cfg.samplingInterval });
+});
+
+ipcMain.handle('opcua:disconnect', async () => {
+  if (opcuaClient) return opcuaClient.disconnect();
+  return { success: true };
+});
+
+ipcMain.handle('opcua:browse', async (_event, nodeId) => {
+  if (opcuaClient) return opcuaClient.browse(nodeId);
+  return { success: false, error: 'Not connected' };
+});
+
+ipcMain.handle('opcua:subscribe', async (_event, cfg) => {
+  if (opcuaClient) return opcuaClient.subscribe(cfg.nodeId, cfg.samplingInterval, cfg.displayName);
+  return { success: false, error: 'Not connected' };
+});
+
+ipcMain.handle('opcua:unsubscribe', async (_event, nodeId) => {
+  if (opcuaClient) return opcuaClient.unsubscribe(nodeId);
+  return { success: true };
+});
+
+/* ─── Modbus TCP ─── */
+ipcMain.handle('modbus:connect', async (_event, cfg) => {
+  if (!modbusClient) {
+    modbusClient = new ModbusClient((ev) => {
+      if (ev.type === 'status') sendToRenderer('modbus:status', ev);
+      if (ev.type === 'values') sendToRenderer('modbus:values', ev);
+      if (ev.type === 'register-error') sendToRenderer('modbus:register-error', ev);
+    });
+  }
+  return modbusClient.connect(cfg.host, cfg.port, cfg.unitId);
+});
+
+ipcMain.handle('modbus:disconnect', async () => {
+  if (modbusClient) return modbusClient.disconnect();
+  return { success: true };
+});
+
+ipcMain.handle('modbus:start', async (_event, cfg) => {
+  if (modbusClient) return modbusClient.startPolling(cfg.registers, cfg.intervalMs);
+  return { success: false, error: 'Not connected' };
+});
+
+ipcMain.handle('modbus:stop', async () => {
+  if (modbusClient) modbusClient.stopPolling();
+  return { success: true };
 });
 
 /* ─── MQTT Connect ─── */
@@ -160,4 +233,94 @@ ipcMain.handle('demo:stop', async () => {
 
 function stopDemo() {
   if (demoTimer) { clearInterval(demoTimer); demoTimer = null; }
+}
+
+/* ─── Dev smoke probe (MQTT_CHARTS_PROBE=1 only) ─────────────
+   Starts local OPC UA + Modbus demo servers, drives the real UI
+   through the preload bridges, and logs one PROBE JSON line:
+   panels present, APIs present, and whether an OPC UA chart and a
+   Modbus chart each received live values (legend values rendered).
+   Quits the app when done. Never runs in normal use. */
+async function runProbe(win) {
+  // node-opcua via the esbuild bundle (see scripts/bundle-opcua.mjs).
+  // The bundled demo server needs the nodeset folder (see test-opcua.js);
+  // in a packaged app the nodesets live nested under node-opcua.
+  const nodeFs = require('node:fs');
+  const _nodesetCandidates = [
+    path.join(__dirname, 'node_modules', 'node-opcua-nodesets', 'nodesets'),
+    path.join(__dirname, 'node_modules', 'node-opcua', 'node_modules', 'node-opcua-nodesets', 'nodesets'),
+  ];
+  process.env.NODE_OPCUA_NODESETS_DIR = process.env.NODE_OPCUA_NODESETS_DIR
+    || _nodesetCandidates.find((p) => nodeFs.existsSync(path.join(p, 'Opc.Ua.NodeSet2.xml')))
+    || _nodesetCandidates[0];
+  const { OPCUAServer, Variant, DataType } = require('./vendor/node-opcua.cjs');
+  const Modbus = require('jsmodbus');
+  const net = require('net');
+
+  // OPC UA demo server: DemoDevice/Temperature, +0.5 every 500ms.
+  let temp = 20;
+  const opcServer = new OPCUAServer({
+    port: 4841, resourcePath: '/UA/MqttChartsDemo',
+    buildInfo: { productName: 'MqttChartsProbe', buildNumber: '1', buildDate: new Date() },
+  });
+  await opcServer.initialize();
+  const as = opcServer.engine.addressSpace;
+  const ns = as.getOwnNamespace();
+  const dev = ns.addObject({ organizedBy: as.rootFolder.objects, browseName: 'DemoDevice' });
+  ns.addVariable({
+    componentOf: dev, browseName: 'Temperature', nodeId: 'ns=1;s=Temperature',
+    dataType: 'Double', minimumSamplingInterval: 100,
+    value: { get: () => new Variant({ dataType: DataType.Double, value: temp }) },
+  });
+  await opcServer.start();
+  const tempTimer = setInterval(() => { temp = +(temp + 0.5).toFixed(2); }, 500);
+
+  // Modbus demo server: holding register 0 = 250 (x0.1 -> 25.0 C).
+  const holding = Buffer.alloc(200);
+  holding.writeUInt16BE(250, 0);
+  const tcpServer = new net.Server();
+  const mbServer = new Modbus.server.TCP(tcpServer, {
+    holding, input: Buffer.alloc(200), coils: Buffer.alloc(200), discrete: Buffer.alloc(200),
+  });
+  await new Promise((resolve) => tcpServer.listen(8502, '127.0.0.1', resolve));
+
+  win.webContents.once('did-finish-load', () => {
+    setTimeout(async () => {
+      const out = { probe: 'mqtt-charts-v1.1.0' };
+      try {
+        const r = await win.webContents.executeJavaScript(`(async () => {
+          const q = (s) => !!document.querySelector(s);
+          const base = {
+            chartJs: typeof Chart !== 'undefined',
+            mqttPanel: q('#panel-connection'),
+            opcuaPanel: q('#panel-opcua'),
+            modbusPanel: q('#panel-modbus'),
+            mqttAPI: typeof window.mqttAPI !== 'undefined',
+            opcuaAPI: typeof window.opcuaAPI !== 'undefined',
+            modbusAPI: typeof window.modbusAPI !== 'undefined',
+            chartSourceSelect: q('#chart-source'),
+            navSections: document.querySelectorAll('.nav-sec').length,
+          };
+          if (!base.chartJs) return { ...base, error: 'Chart.js not loaded' };
+          // Create one chart per new source, then feed them live data.
+          const c1 = window.addChart({ title: 'Probe OPCUA', topic: 'opcua:ns=1;s=Temperature', source: 'opcua', mode: 'auto', fieldsFilter: ['value'] });
+          const c2 = window.addChart({ title: 'Probe Modbus', topic: 'modbus:Temp', source: 'modbus', mode: 'auto', fieldsFilter: ['value'] });
+          const oc = await window.opcuaAPI.connect({ endpointUrl: 'opc.tcp://127.0.0.1:4841/UA/MqttChartsDemo', samplingInterval: 500 });
+          const os = oc.success ? await window.opcuaAPI.subscribe({ nodeId: 'ns=1;s=Temperature', samplingInterval: 500, displayName: 'Temperature' }) : oc;
+          const mc = await window.modbusAPI.connect({ host: '127.0.0.1', port: 8502, unitId: 1 });
+          const ms = mc.success ? await window.modbusAPI.start({ registers: [{ key: 'Temp', label: 'Temp', address: 0, regType: 'holding', datatype: 'uint16', scale: 0.1, unit: '°C' }], intervalMs: 500 }) : mc;
+          await new Promise((r) => setTimeout(r, 5000));
+          const legends = [...document.querySelectorAll('.legend-val')].map((e) => e.textContent);
+          const cards = document.querySelectorAll('.card').length;
+          return { ...base, opcuaConnect: oc, opcuaSubscribe: os, modbusConnect: mc, modbusStart: ms, chartsCreated: [c1.id, c2.id], cards, legendValues: legends };
+        })()`);
+        Object.assign(out, r);
+      } catch (e) { out.error = e.message; }
+      console.log('PROBE ' + JSON.stringify(out));
+      clearInterval(tempTimer);
+      try { await opcServer.shutdown(); } catch { /* ignore */ }
+      try { tcpServer.close(); } catch { /* ignore */ }
+      app.quit();
+    }, 4000);
+  });
 }

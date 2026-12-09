@@ -9,6 +9,8 @@ Real-time MQTT JSON data visualization dashboard — a desktop charting tool bui
 ## Features
 
 - **MQTT 连接** — 支持用户名/密码认证，可自定义 Client ID
+- **OPC UA 数据源（v1.1.0）** — 连接 `opc.tcp://` 端点，浏览节点、订阅数值（可设采样间隔），断线自动重连；数值进入同一图表引擎，与 MQTT 字段并列显示并标明来源
+- **Modbus TCP 数据源（v1.1.0）** — 读保持寄存器 / 输入寄存器，可设轮询间隔，寄存器映射到图表字段（含倍率 scale 与单位 unit）
 - **实时图表** — 自动多线模式（所有数字字段）或自定义 JS 表达式
 - **BI 看板模式** — 点击卡片最大化，展示 KPI、大图、明细表
 - **内存安全** — 对象池复用数据点、消息批处理、时间范围自动裁剪
@@ -45,6 +47,35 @@ npm run build
 6. 双击标题可重命名，拖拽排序
 7. 点击 **⛶** 进入 BI 看板模式
 
+## OPC UA 用法（v1.1.0）
+
+1. 侧边栏展开 **OPC UA** 面板，填 Endpoint（如 `opc.tcp://192.168.1.10:4840`），点 **连接**
+2. 点 **浏览** 展开节点树（ObjectsFolder 起），勾选要订阅的数值节点，或直接填 NodeId（如 `ns=2;s=Temperature`）
+3. 设采样间隔（默认 500 ms），点 **订阅**；数值以 `opcua:<NodeId>` 为虚拟主题进入图表引擎
+4. 添加图表时把 **Source** 选成 OPC UA，再选节点；图表标题会标明来源
+5. 断线后自动重连（最多 5 次，间隔递增），状态栏会显示错误原因；匿名连接即可，暂不支持用户名/证书认证
+
+## Modbus TCP 用法（v1.1.0）
+
+1. 侧边栏展开 **Modbus** 面板，填 IP / 端口（默认 502）/ Unit ID，点 **连接**
+2. 添加寄存器映射：地址、类型（Holding / Input）、数据类型（uint16 / int16 / uint32 / int32 / float32 / float32-swapped）、倍率 scale、单位 unit、标签
+3. 设轮询间隔（默认 1000 ms），点 **开始轮询**；数值以 `modbus:<标签>` 为虚拟主题进入图表引擎
+4. 添加图表时把 **Source** 选成 Modbus，再选寄存器标签
+
+### 常见坑（必读）
+
+| 坑 | 说明 |
+|---|---|
+| **0 基 / 1 基地址** | 本工具用 Modbus 协议地址（0 基）：手册上的 `40001` 对应协议地址 `0`，`40002` 对应 `1`，以此类推；`30001` 同理对应输入寄存器地址 `0` |
+| **大小端 / 字序** | 32 位值（uint32 / int32 / float32）默认大端（AB CD）；若读数明显不对（如 3.14 变成一个巨大数），改选 `float32-swapped`（CD AB）或检查设备字序设置 |
+| **倍率 scale** | 很多仪表把温度存为整数再除以 10：寄存器值 `250` × scale `0.1` = `25.0`；单位填 `°C` 即可在图例中显示 |
+| **轮询间隔** | 太短（<200 ms）会给 PLC 造成压力；建议 ≥500 ms；批量读时连续地址会合并为一次请求 |
+
+## 离线说明
+
+- Chart.js 4.4.4 已内置在 `renderer/lib/`，无需联网加载 CDN，断网也能画图
+- OPC UA 客户端（node-opcua）经 esbuild 打包为 `vendor/node-opcua.cjs`（`npm install` 时由 `postinstall` 自动生成），无需额外安装
+
 ## Keyboard Shortcuts
 
 | Shortcut | Action |
@@ -57,23 +88,42 @@ npm run build
 ## Tech Stack
 
 - **Electron 33** — 跨平台桌面框架
-- **Chart.js 4.4** — 图表渲染（bezier 曲线、渐变填充、时间轴）
+- **Chart.js 4.4** — 图表渲染（bezier 曲线、渐变填充、时间轴），已本地内置
 - **MQTT.js 5** — MQTT 客户端
+- **node-opcua 2.192** — OPC UA 客户端（esbuild 打包为 CJS，见 `scripts/bundle-opcua.mjs`）
+- **jsmodbus 5** — Modbus TCP 客户端
 - **electron-builder 25** — Windows 打包
 
 ## Project Structure
 
 ```
-mqtt1/
-├── main.js              # Electron 主进程 + MQTT 客户端 + 演示发布器
-├── preload.js           # IPC 桥接
+mqtt_charts/
+├── main.js              # Electron 主进程 + MQTT 客户端 + 演示发布器 + OPC UA/Modbus IPC
+├── preload.js           # IPC 桥接（含 opcuaAPI / modbusAPI）
+├── opcua-client.js      # OPC UA 客户端封装（连接/浏览/订阅/重连）
+├── modbus-client.js     # Modbus TCP 客户端封装（轮询/寄存器映射/数据类型）
+├── scripts/
+│   └── bundle-opcua.mjs # esbuild：node-opcua ESM → vendor/node-opcua.cjs
+├── vendor/
+│   └── node-opcua.cjs   # postinstall 自动生成（不进 git）
 ├── renderer/
-│   ├── index.html       # UI 结构
+│   ├── index.html       # UI 结构（含 OPC UA / Modbus 面板）
 │   ├── styles.css       # 暗色主题样式
-│   └── app.js           # 全部应用逻辑
-├── test-publisher.js    # 外部测试发布脚本
+│   ├── app.js           # 全部应用逻辑
+│   └── lib/             # 本地内置 Chart.js + date-fns 适配器
+├── test-opcua.js        # OPC UA 本地演示服务器测试
+├── test-modbus.js       # Modbus 本地 mock 服务器测试
 └── package.json
 ```
+
+## Changelog
+
+### v1.1.0
+
+- 新增 OPC UA 数据源：浏览节点、订阅数值、断线重连
+- 新增 Modbus TCP 数据源：保持/输入寄存器轮询、scale 与单位、大小端选项
+- Chart.js 改为本地内置，断网可用
+- 修复 `build` 脚本（之前是无值的 `--config` 参数）
 
 ## License
 
