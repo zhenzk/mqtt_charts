@@ -396,3 +396,23 @@ html,body{height:100%;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','P
 .src-empty{font-size:10px;color:var(--text-4);text-align:center;padding:6px 0}
 .src-x{background:none;border:none;color:var(--text-4);cursor:pointer;font-size:11px;padding:0 2px;flex-shrink:0}
 .src-x:hover{color:var(--error)}
+
+/* ─── MQTT Topic Tree (v1.2.0) ─── */
+.tt-count{font-size:9px;background:var(--accent-soft);color:var(--accent);padding:1px 6px;border-radius:8px;font-weight:700;font-family:monospace;margin-left:4px}
+.tt-tree{font-family:'SF Mono','Consolas','Monaco',monospace;font-size:11px;line-height:1.5;overflow-y:auto;max-height:300px}
+.tt-branch{display:flex;align-items:center;gap:4px;padding:3px 4px;border-radius:4px;cursor:pointer;color:var(--text-2);user-select:none}
+.tt-branch:hover{background:var(--surface-2)}
+.tt-toggle{width:12px;color:var(--text-4);flex-shrink:0;text-align:center}
+.tt-leaf{display:flex;align-items:center;gap:4px;padding:3px 4px;border-radius:4px;cursor:pointer;user-select:none}
+.tt-leaf:hover{background:var(--surface-2)}
+.tt-leaf.tt-sel{background:var(--accent-soft)}
+.tt-name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1;min-width:0}
+.tt-count-badge{font-size:9px;color:var(--text-4);background:var(--surface-3);padding:0 5px;border-radius:8px;flex-shrink:0;font-variant-numeric:tabular-nums}
+.tt-val{font-size:10px;color:var(--text-3);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:70px;flex-shrink:0}
+.tt-act{background:none;border:none;cursor:pointer;font-size:11px;padding:0 2px;opacity:.4;flex-shrink:0}
+.tt-leaf:hover .tt-act{opacity:1}
+.tt-act:hover{opacity:1;filter:brightness(1.4)}
+.tt-hist{margin:2px 0 4px;border-left:2px solid var(--border-2);padding-left:6px}
+.tt-hist-row{display:flex;gap:6px;padding:1px 0;font-size:10px;color:var(--text-3)}
+.tt-hist-ts{color:var(--text-4);flex-shrink:0}
+.tt-hist-val{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}

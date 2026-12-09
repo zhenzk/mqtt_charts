@@ -1,14 +1,14 @@
 {
   "name": "mqtt-line-chart",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "description": "MQTT / OPC UA / Modbus TCP real-time chart dashboard — no-install desktop tool for live IoT data visualization",
   "author": "zhenzk",
   "main": "main.js",
   "scripts": {
     "start": "electron .",
     "postinstall": "node scripts/bundle-opcua.mjs",
-    "test": "node test-opcua.js && node test-modbus.js",
-    "test:opcua": "node test-opcua.js",
+    "test": "node test-opcua.js && node test-opcua-auth.js && node test-modbus.js",
+    "test:opcua": "node test-opcua.js && node test-opcua-auth.js",
     "test:modbus": "node test-modbus.js",
     "build": "electron-builder --win --publish never"
   },

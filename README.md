@@ -9,8 +9,9 @@ Real-time MQTT JSON data visualization dashboard — a desktop charting tool bui
 ## Features
 
 - **MQTT 连接** — 支持用户名/密码认证，可自定义 Client ID
-- **OPC UA 数据源（v1.1.0）** — 连接 `opc.tcp://` 端点，浏览节点、订阅数值（可设采样间隔），断线自动重连；数值进入同一图表引擎，与 MQTT 字段并列显示并标明来源
+- **OPC UA 数据源（v1.1.0，鉴权 v1.2.0）** — 连接 `opc.tcp://` 端点，浏览节点、订阅数值（可设采样间隔），断线自动重连；支持匿名、用户名密码、X.509 证书三种鉴权与安全策略/模式；数值进入同一图表引擎，与 MQTT 字段并列显示并标明来源
 - **Modbus TCP 数据源（v1.1.0）** — 读保持寄存器 / 输入寄存器，可设轮询间隔，寄存器映射到图表字段（含倍率 scale 与单位 unit）
+- **MQTT 主题树（v1.2.0）** — 实时层级树：展开/折叠、每主题消息计数、搜索过滤、点主题进 JSON 预览 / 一键建图 / 查看最近 10 条 payload 历史；订阅 `#` 后树随消息自动生长
 - **实时图表** — 自动多线模式（所有数字字段）或自定义 JS 表达式
 - **BI 看板模式** — 点击卡片最大化，展示 KPI、大图、明细表
 - **内存安全** — 对象池复用数据点、消息批处理、时间范围自动裁剪
@@ -47,13 +48,35 @@ npm run build
 6. 双击标题可重命名，拖拽排序
 7. 点击 **⛶** 进入 BI 看板模式
 
-## OPC UA 用法（v1.1.0）
+## OPC UA 用法（v1.1.0，鉴权 v1.2.0）
 
 1. 侧边栏展开 **OPC UA** 面板，填 Endpoint（如 `opc.tcp://192.168.1.10:4840`），点 **连接**
 2. 点 **浏览** 展开节点树（ObjectsFolder 起），勾选要订阅的数值节点，或直接填 NodeId（如 `ns=2;s=Temperature`）
 3. 设采样间隔（默认 500 ms），点 **订阅**；数值以 `opcua:<NodeId>` 为虚拟主题进入图表引擎
 4. 添加图表时把 **Source** 选成 OPC UA，再选节点；图表标题会标明来源
-5. 断线后自动重连（最多 5 次，间隔递增），状态栏会显示错误原因；匿名连接即可，暂不支持用户名/证书认证
+5. 断线后自动重连（最多 5 次，间隔递增），状态栏会显示错误原因
+
+### OPC UA 鉴权（v1.2.0）
+
+- **鉴权方式**：匿名 / 用户名密码 / X.509 证书。用户名密码保存在本地配置（localStorage），密码不会写进日志。
+- **安全策略 / 安全模式**：None / Basic128Rsa15 / Basic256 / Basic256Sha256 / Aes128_Sha256_RsaOaep / Aes256_Sha256_RsaPss；None / Sign / SignAndEncrypt。选 Sign 或 SignAndEncrypt 时若未提供应用证书，node-opcua 会自动生成自签应用证书。
+- **应用证书（可选）**：仅在 Sign / SignAndEncrypt 时出现，可用文件选择器指定已有的应用证书与私钥；留空则自动生成。
+- **X.509 用户证书**：在服务器侧须先把用户证书放进受信列表（UserPKI `trusted/certs`），否则连接会被拒（`BadIdentityTokenRejected`）。自签一个带 clientAuth 用途的用户证书：
+
+```bash
+openssl req -x509 -newkey rsa:2048 -keyout user-key.pem -out user-cert.pem \
+  -days 365 -nodes -subj "/CN=ops" \
+  -addext "extendedKeyUsage=clientAuth" \
+  -addext "subjectAltName=URI:urn:opcua:user:ops"
+```
+
+然后把 `user-cert.pem` 拷到服务器 UserPKI 的受信目录，在本工具里选证书与私钥文件即可。证书支持 `.pem` 与 `.der`，私钥用 PEM。
+
+## MQTT 主题树（v1.2.0）
+
+1. 连接 MQTT 后，展开侧边栏 **Topic Tree** 面板，点 **Subscribe #**（订阅 `#`），树会随消息到达自动生长：层级按 `/` 展开，分支可折叠，每主题显示消息计数与最新值
+2. 在搜索框输入关键字过滤主题；点某个主题可进 JSON 预览，点 📈 直接打开新建图表（主题已预填），点 🕘 查看该主题最近 10 条 payload 历史
+3. 点 **Clear** 清空主题树；断开 MQTT 后 `#` 订阅自动取消（重连后需再点一次）。主题上限 2000 个，超出后新主题不再加入
 
 ## Modbus TCP 用法（v1.1.0）
 
@@ -112,11 +135,20 @@ mqtt_charts/
 │   ├── app.js           # 全部应用逻辑
 │   └── lib/             # 本地内置 Chart.js + date-fns 适配器
 ├── test-opcua.js        # OPC UA 本地演示服务器测试
+├── test-opcua-auth.js   # OPC UA 鉴权测试（匿名/用户名/证书/加密通道/负向用例）
 ├── test-modbus.js       # Modbus 本地 mock 服务器测试
+├── THIRD-PARTY-NOTICES.md # 借鉴来源与许可证（MQTT Explorer / MonsterMQ / FUXA 等）
 └── package.json
 ```
 
 ## Changelog
+
+### v1.2.0
+
+- OPC UA 鉴权：匿名 / 用户名密码 / X.509 用户证书，安全策略与安全模式可选，应用证书可选（留空自动生成）；密码不写日志，配置保存在本地
+- MQTT 主题树：实时层级树、展开/折叠、消息计数、搜索过滤、点主题进 JSON 预览 / 一键建图 / 最近 10 条 payload 历史；订阅 `#` 后自动生长
+- 新增 `test-opcua-auth.js`（7 个用例：匿名回归、用户名密码、加密通道、证书、错密码、未受信证书、未知鉴权类型）与 `THIRD-PARTY-NOTICES.md`
+- OPC UA 证书会话已在本地演示服务器验证通过；仍未验证真实 PLC、真实 OPC UA 服务器、真实 Windows 运行
 
 ### v1.1.0
 

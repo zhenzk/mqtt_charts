@@ -1,4 +1,4 @@
-const { app, BrowserWindow, ipcMain, Menu } = require('electron');
+const { app, BrowserWindow, ipcMain, Menu, dialog } = require('electron');
 const path = require('path');
 const mqtt = require('mqtt');
 const OpcuaClient = require('./opcua-client');
@@ -73,7 +73,17 @@ ipcMain.handle('opcua:connect', async (_event, cfg) => {
       if (ev.type === 'value') sendToRenderer('opcua:value', ev);
     });
   }
-  return opcuaClient.connect(cfg.endpointUrl, { samplingInterval: cfg.samplingInterval });
+  return opcuaClient.connect(cfg.endpointUrl, { samplingInterval: cfg.samplingInterval, auth: cfg.auth });
+});
+
+/* ─── File picker (v1.2.0: OPC UA certificate/key selection) ─── */
+ipcMain.handle('dialog:openFile', async (_event, options) => {
+  if (!mainWindow) return { canceled: true, filePaths: [] };
+  const result = await dialog.showOpenDialog(mainWindow, {
+    properties: ['openFile'],
+    filters: options && options.filters ? options.filters : [{ name: 'All Files', extensions: ['*'] }],
+  });
+  return result;
 });
 
 ipcMain.handle('opcua:disconnect', async () => {
@@ -258,10 +268,13 @@ async function runProbe(win) {
   const net = require('net');
 
   // OPC UA demo server: DemoDevice/Temperature, +0.5 every 500ms.
+  // v1.2.0: a test user (probe / probe-pass) so the probe can verify
+  // username/password auth through the real UI; anonymous stays allowed.
   let temp = 20;
   const opcServer = new OPCUAServer({
     port: 4841, resourcePath: '/UA/MqttChartsDemo',
     buildInfo: { productName: 'MqttChartsProbe', buildNumber: '1', buildDate: new Date() },
+    userManager: { isValidUser: (userName, password) => userName === 'probe' && password === 'probe-pass' },
   });
   await opcServer.initialize();
   const as = opcServer.engine.addressSpace;
@@ -285,8 +298,22 @@ async function runProbe(win) {
   await new Promise((resolve) => tcpServer.listen(8502, '127.0.0.1', resolve));
 
   win.webContents.once('did-finish-load', () => {
+    // v1.2.0: synthetic MQTT messages (no broker needed) so the probe
+    // can verify the topic tree: 5 topics, 2 branches, 1 other root.
+    setTimeout(() => {
+      const msgs = [
+        ['plant/line1/temp', { temp: 42.1 }],
+        ['plant/line1/humidity', { humidity: 61.2 }],
+        ['plant/line1/pressure', { pressure: 101.3 }],
+        ['plant/line2/temp', { temp: 41.8 }],
+        ['office/co2', { co2: 512 }],
+      ];
+      for (const [topic, payload] of msgs) {
+        if (!win.isDestroyed()) win.webContents.send('mqtt:message', { topic, payload });
+      }
+    }, 1000);
     setTimeout(async () => {
-      const out = { probe: 'mqtt-charts-v1.1.0' };
+      const out = { probe: 'mqtt-charts-v1.2.0' };
       try {
         const r = await win.webContents.executeJavaScript(`(async () => {
           const q = (s) => !!document.querySelector(s);
@@ -295,9 +322,12 @@ async function runProbe(win) {
             mqttPanel: q('#panel-connection'),
             opcuaPanel: q('#panel-opcua'),
             modbusPanel: q('#panel-modbus'),
+            topicTreePanel: q('#panel-topics'),
+            opcuaAuthUI: q('#opcua-auth-type') && q('#opcua-sec-policy') && q('#opcua-sec-mode'),
             mqttAPI: typeof window.mqttAPI !== 'undefined',
             opcuaAPI: typeof window.opcuaAPI !== 'undefined',
             modbusAPI: typeof window.modbusAPI !== 'undefined',
+            winAPI: typeof window.winAPI !== 'undefined',
             chartSourceSelect: q('#chart-source'),
             navSections: document.querySelectorAll('.nav-sec').length,
           };
@@ -310,9 +340,23 @@ async function runProbe(win) {
           const mc = await window.modbusAPI.connect({ host: '127.0.0.1', port: 8502, unitId: 1 });
           const ms = mc.success ? await window.modbusAPI.start({ registers: [{ key: 'Temp', label: 'Temp', address: 0, regType: 'holding', datatype: 'uint16', scale: 0.1, unit: '°C' }], intervalMs: 500 }) : mc;
           await new Promise((r) => setTimeout(r, 5000));
+          // v1.2.0: username/password auth through the real UI bridge.
+          // Reconnect with credentials and re-subscribe the same node.
+          const od = await window.opcuaAPI.disconnect();
+          const ocAuth = await window.opcuaAPI.connect({ endpointUrl: 'opc.tcp://127.0.0.1:4841/UA/MqttChartsDemo', samplingInterval: 500, auth: { type: 'username', username: 'probe', password: 'probe-pass', securityPolicy: 'None', securityMode: 'None' } });
+          const osAuth = ocAuth.success ? await window.opcuaAPI.subscribe({ nodeId: 'ns=1;s=Temperature', samplingInterval: 500, displayName: 'Temperature' }) : ocAuth;
+          const ocBad = await window.opcuaAPI.connect({ endpointUrl: 'opc.tcp://127.0.0.1:4841/UA/MqttChartsDemo', samplingInterval: 500, auth: { type: 'username', username: 'probe', password: 'wrong-pass', securityPolicy: 'None', securityMode: 'None' } });
+          await new Promise((r) => setTimeout(r, 1500));
+          // v1.2.0: topic tree — leaves/branches, search filter, chart action.
+          const treeLeaves = document.querySelectorAll('#topic-tree .tt-leaf').length;
+          const treeBranches = document.querySelectorAll('#topic-tree .tt-branch').length;
+          const search = document.querySelector('#topic-search');
+          search.value = 'line1'; search.dispatchEvent(new Event('input', { bubbles: true }));
+          await new Promise((r) => setTimeout(r, 800));
+          const treeLeavesFiltered = document.querySelectorAll('#topic-tree .tt-leaf').length;
           const legends = [...document.querySelectorAll('.legend-val')].map((e) => e.textContent);
           const cards = document.querySelectorAll('.card').length;
-          return { ...base, opcuaConnect: oc, opcuaSubscribe: os, modbusConnect: mc, modbusStart: ms, chartsCreated: [c1.id, c2.id], cards, legendValues: legends };
+          return { ...base, opcuaConnect: oc, opcuaSubscribe: os, modbusConnect: mc, modbusStart: ms, opcuaDisconnect: od, opcuaAuthConnect: ocAuth, opcuaAuthSubscribe: osAuth, opcuaBadPassword: ocBad, chartsCreated: [c1.id, c2.id], cards, legendValues: legends, treeLeaves, treeBranches, treeLeavesFiltered };
         })()`);
         Object.assign(out, r);
       } catch (e) { out.error = e.message; }

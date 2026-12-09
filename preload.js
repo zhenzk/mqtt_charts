@@ -35,4 +35,6 @@ contextBridge.exposeInMainWorld('winAPI', {
   minimize: () => ipcRenderer.invoke('win:minimize'),
   toggleMaximize: () => ipcRenderer.invoke('win:maximize'),
   close: () => ipcRenderer.invoke('win:close'),
+  // v1.2.0: native file picker (OPC UA certificate / private key files).
+  pickFile: (options) => ipcRenderer.invoke('dialog:openFile', options),
 });

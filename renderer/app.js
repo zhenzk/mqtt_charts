@@ -17,15 +17,15 @@ const DEFAULT_TIME_RANGE = '5m';
 
 /* ─── i18n ─── */
 const I18N = {
-  zh:{appTitle:'MQTT 实时图表',connection:'连接',brokerUrl:'Broker 地址',username:'用户',password:'密码',clientId:'客户端 ID',connect:'连接',disconnect:'断开',testConnection:'⚡ 测试连接 & 演示',charts:'图表',spacing:'间距',clearData:'清除数据',startDemo:'▶ 启动演示数据',addChart:'添加图表',editChart:'编辑图表',chartTitle:'图表标题',mqttTopic:'MQTT 主题',chartMode:'模式',autoMode:'自动多线',manualMode:'自定义表达式',expression:'值表达式',expressionHint:'用 data 访问 JSON',fieldsFilter:'字段过滤',fieldsFilterHint:'逗号分隔。留空 = 显示所有数字字段。',maxPoints:'最大点数',timeRange:'时间范围',allTime:'全部',lineColor:'颜色',yAxisLabel:'Y 轴标签',cancel:'取消',save:'保存',export:'导出 CSV',noChartsTitle:'暂无图表',noChartsDesc:'连接 MQTT 后创建图表。',orTest:'或点击 <strong>测试连接 & 演示</strong> 立即体验。',disconnected:'未连接',connecting:'连接中',connected:'已连接',connectionFailed:'连接失败',offline:'离线重连中',fields:'字段',points:'点',msgRate:'消息/秒',current:'当前',min:'最小',max:'最大',avg:'平均',count:'数量',auto:'自动',manual:'手动',paused:'已暂停',lastUpdate:'最后更新',demoRunning:'演示运行中',jsonPreview:'JSON 预览',jsonWaiting:'等待消息...',limits:'阈值线',upperLimit:'上限',lowerLimit:'下限',limitValue:'值',limitColor:'颜色',limitLabel:'标签',limitEnable:'开启',dataPath:'数据路径 (子对象)',dataPathHint:'如果 JSON 是嵌套结构，选择要监控的子对象',probeTopic:'探测 Topic',probe:'探测',probeHint:'输入 topic 点击探测，查看返回的 JSON 结构',probing:'探测中...',probeSuccess:'已收到数据，查看 JSON 预览',probeFail:'5 秒内未收到消息',opcua:'OPC UA',modbus:'Modbus TCP',opcuaEndpoint:'Endpoint 地址',opcuaSampling:'采样间隔 (ms)',opcuaNode:'节点 NodeId',browse:'浏览',subscribe:'订阅',opcuaNodeHint:'输入 NodeId 点订阅，或点浏览查看节点（Objects 节点：i=85）',opcuaNodeHint2:'先在左侧 OPC UA 面板订阅节点',modbusHost:'主机',modbusPort:'端口',modbusUnit:'从站 ID',modbusPoll:'轮询间隔 (ms)',modbusAddress:'地址',modbusType:'类型',holding:'保持寄存器',inputReg:'输入寄存器',modbusDatatype:'数据类型',modbusLabel:'标签',modbusScale:'倍率',modbusUnitLabel:'单位',addRegister:'添加寄存器',dataSource:'数据源',modbusRegister:'Modbus 寄存器',modbusRegHint:'先在左侧 Modbus 面板添加寄存器',modbusAddrHint:'0 基协议地址：手册上的 40001 = 地址 0；40002 = 地址 1',noNodes:'暂无订阅节点，点击订阅添加',noRegisters:'暂无寄存器，点击添加',reconnecting:'重连中…'},
-  en:{appTitle:'MQTT Charts',connection:'Connection',brokerUrl:'Broker URL',username:'User',password:'Pass',clientId:'Client ID',connect:'Connect',disconnect:'Disconnect',testConnection:'⚡ Test Connection & Demo',charts:'Charts',spacing:'Spacing',clearData:'Clear Data',startDemo:'▶ Start Demo Data',addChart:'Add Chart',editChart:'Edit Chart',chartTitle:'Chart Title',mqttTopic:'MQTT Topic',chartMode:'Mode',autoMode:'Auto Multi-Line',manualMode:'Custom Expression',expression:'Value Expression',expressionHint:'Use data for the JSON',fieldsFilter:'Fields Filter',fieldsFilterHint:'Comma-separated. Empty = show all numeric fields.',maxPoints:'Max Points',timeRange:'Time Range',allTime:'All',lineColor:'Color',yAxisLabel:'Y-axis Label',cancel:'Cancel',save:'Save',export:'Export CSV',noChartsTitle:'No Charts Yet',noChartsDesc:'Connect to MQTT, then create a chart.',orTest:'Or click <strong>Test Connection & Demo</strong> to see it live.',disconnected:'Disconnected',connecting:'Connecting',connected:'Connected',connectionFailed:'Connection failed',offline:'Offline, reconnecting',fields:'Fields',points:'Points',current:'Current',min:'Min',max:'Max',avg:'Avg',count:'Count',auto:'Auto',manual:'Manual',paused:'Paused',lastUpdate:'Last update',demoRunning:'Demo running',jsonPreview:'JSON Preview',jsonWaiting:'Waiting for messages...',limits:'Limits',upperLimit:'Upper',lowerLimit:'Lower',limitValue:'Value',limitColor:'Color',limitLabel:'Label',limitEnable:'Enable',dataPath:'Data Path (sub-object)',dataPathHint:'Select a sub-object if the JSON is nested',probeTopic:'Probe Topic',probe:'Probe',probeHint:'Enter topic, click probe to see JSON structure',probing:'Probing...',probeSuccess:'Data received, check JSON preview',probeFail:'No message in 5s',opcua:'OPC UA',modbus:'Modbus TCP',opcuaEndpoint:'Endpoint URL',opcuaSampling:'Sampling interval (ms)',opcuaNode:'Node NodeId',browse:'Browse',subscribe:'Subscribe',opcuaNodeHint:'Enter a NodeId and subscribe, or browse nodes (Objects node: i=85)',opcuaNodeHint2:'Subscribe nodes in the left OPC UA panel first',modbusHost:'Host',modbusPort:'Port',modbusUnit:'Unit ID',modbusPoll:'Poll interval (ms)',modbusAddress:'Address',modbusType:'Type',holding:'Holding register',inputReg:'Input register',modbusDatatype:'Data type',modbusLabel:'Label',modbusScale:'Scale',modbusUnitLabel:'Unit',addRegister:'Add register',dataSource:'Data source',modbusRegister:'Modbus register',modbusRegHint:'Add registers in the left Modbus panel first',modbusAddrHint:'0-based protocol address: manual 40001 = address 0; 40002 = address 1',noNodes:'No subscribed nodes yet, click Subscribe to add',noRegisters:'No registers yet, click Add',reconnecting:'Reconnecting…'}
+  zh:{appTitle:'MQTT 实时图表',connection:'连接',brokerUrl:'Broker 地址',username:'用户',password:'密码',clientId:'客户端 ID',connect:'连接',disconnect:'断开',testConnection:'⚡ 测试连接 & 演示',charts:'图表',spacing:'间距',clearData:'清除数据',startDemo:'▶ 启动演示数据',addChart:'添加图表',editChart:'编辑图表',chartTitle:'图表标题',mqttTopic:'MQTT 主题',chartMode:'模式',autoMode:'自动多线',manualMode:'自定义表达式',expression:'值表达式',expressionHint:'用 data 访问 JSON',fieldsFilter:'字段过滤',fieldsFilterHint:'逗号分隔。留空 = 显示所有数字字段。',maxPoints:'最大点数',timeRange:'时间范围',allTime:'全部',lineColor:'颜色',yAxisLabel:'Y 轴标签',cancel:'取消',save:'保存',export:'导出 CSV',noChartsTitle:'暂无图表',noChartsDesc:'连接 MQTT 后创建图表。',orTest:'或点击 <strong>测试连接 & 演示</strong> 立即体验。',disconnected:'未连接',connecting:'连接中',connected:'已连接',connectionFailed:'连接失败',offline:'离线重连中',fields:'字段',points:'点',msgRate:'消息/秒',current:'当前',min:'最小',max:'最大',avg:'平均',count:'数量',auto:'自动',manual:'手动',paused:'已暂停',lastUpdate:'最后更新',demoRunning:'演示运行中',jsonPreview:'JSON 预览',jsonWaiting:'等待消息...',limits:'阈值线',upperLimit:'上限',lowerLimit:'下限',limitValue:'值',limitColor:'颜色',limitLabel:'标签',limitEnable:'开启',dataPath:'数据路径 (子对象)',dataPathHint:'如果 JSON 是嵌套结构，选择要监控的子对象',probeTopic:'探测 Topic',probe:'探测',probeHint:'输入 topic 点击探测，查看返回的 JSON 结构',probing:'探测中...',probeSuccess:'已收到数据，查看 JSON 预览',probeFail:'5 秒内未收到消息',opcua:'OPC UA',modbus:'Modbus TCP',opcuaEndpoint:'Endpoint 地址',opcuaSampling:'采样间隔 (ms)',opcuaNode:'节点 NodeId',browse:'浏览',subscribe:'订阅',opcuaNodeHint:'输入 NodeId 点订阅，或点浏览查看节点（Objects 节点：i=85）',opcuaNodeHint2:'先在左侧 OPC UA 面板订阅节点',modbusHost:'主机',modbusPort:'端口',modbusUnit:'从站 ID',modbusPoll:'轮询间隔 (ms)',modbusAddress:'地址',modbusType:'类型',holding:'保持寄存器',inputReg:'输入寄存器',modbusDatatype:'数据类型',modbusLabel:'标签',modbusScale:'倍率',modbusUnitLabel:'单位',addRegister:'添加寄存器',dataSource:'数据源',modbusRegister:'Modbus 寄存器',modbusRegHint:'先在左侧 Modbus 面板添加寄存器',modbusAddrHint:'0 基协议地址：手册上的 40001 = 地址 0；40002 = 地址 1',noNodes:'暂无订阅节点，点击订阅添加',noRegisters:'暂无寄存器，点击添加',reconnecting:'重连中…',opcuaAuth:'鉴权方式',authAnonymous:'匿名',authUsername:'用户名密码',authCertificate:'X.509 证书',opcuaSecPolicy:'安全策略',opcuaSecMode:'安全模式',opcuaUserCert:'用户证书 (.pem/.der)',opcuaUserKey:'用户私钥 (.pem)',opcuaAppCert:'应用证书（可选）',opcuaAppKey:'应用私钥（可选）',opcuaCertHint:'用户证书须已在服务器 UserPKI 受信；可用 openssl 自签，见 README',opcuaAppCertHint:'留空则自动生成自签应用证书',topicTree:'主题树',subscribeAll:'订阅 #',unsubscribeAll:'取消订阅 #',clearTopics:'清空',topicEmpty:'暂无主题 — 连接并订阅 #',topicSearch:'过滤主题…',topicChart:'建图',topicHistory:'历史'},
+  en:{appTitle:'MQTT Charts',connection:'Connection',brokerUrl:'Broker URL',username:'User',password:'Pass',clientId:'Client ID',connect:'Connect',disconnect:'Disconnect',testConnection:'⚡ Test Connection & Demo',charts:'Charts',spacing:'Spacing',clearData:'Clear Data',startDemo:'▶ Start Demo Data',addChart:'Add Chart',editChart:'Edit Chart',chartTitle:'Chart Title',mqttTopic:'MQTT Topic',chartMode:'Mode',autoMode:'Auto Multi-Line',manualMode:'Custom Expression',expression:'Value Expression',expressionHint:'Use data for the JSON',fieldsFilter:'Fields Filter',fieldsFilterHint:'Comma-separated. Empty = show all numeric fields.',maxPoints:'Max Points',timeRange:'Time Range',allTime:'All',lineColor:'Color',yAxisLabel:'Y-axis Label',cancel:'Cancel',save:'Save',export:'Export CSV',noChartsTitle:'No Charts Yet',noChartsDesc:'Connect to MQTT, then create a chart.',orTest:'Or click <strong>Test Connection & Demo</strong> to see it live.',disconnected:'Disconnected',connecting:'Connecting',connected:'Connected',connectionFailed:'Connection failed',offline:'Offline, reconnecting',fields:'Fields',points:'Points',current:'Current',min:'Min',max:'Max',avg:'Avg',count:'Count',auto:'Auto',manual:'Manual',paused:'Paused',lastUpdate:'Last update',demoRunning:'Demo running',jsonPreview:'JSON Preview',jsonWaiting:'Waiting for messages...',limits:'Limits',upperLimit:'Upper',lowerLimit:'Lower',limitValue:'Value',limitColor:'Color',limitLabel:'Label',limitEnable:'Enable',dataPath:'Data Path (sub-object)',dataPathHint:'Select a sub-object if the JSON is nested',probeTopic:'Probe Topic',probe:'Probe',probeHint:'Enter topic, click probe to see JSON structure',probing:'Probing...',probeSuccess:'Data received, check JSON preview',probeFail:'No message in 5s',opcua:'OPC UA',modbus:'Modbus TCP',opcuaEndpoint:'Endpoint URL',opcuaSampling:'Sampling interval (ms)',opcuaNode:'Node NodeId',browse:'Browse',subscribe:'Subscribe',opcuaNodeHint:'Enter a NodeId and subscribe, or browse nodes (Objects node: i=85)',opcuaNodeHint2:'Subscribe nodes in the left OPC UA panel first',modbusHost:'Host',modbusPort:'Port',modbusUnit:'Unit ID',modbusPoll:'Poll interval (ms)',modbusAddress:'Address',modbusType:'Type',holding:'Holding register',inputReg:'Input register',modbusDatatype:'Data type',modbusLabel:'Label',modbusScale:'Scale',modbusUnitLabel:'Unit',addRegister:'Add register',dataSource:'Data source',modbusRegister:'Modbus register',modbusRegHint:'Add registers in the left Modbus panel first',modbusAddrHint:'0-based protocol address: manual 40001 = address 0; 40002 = address 1',noNodes:'No subscribed nodes yet, click Subscribe to add',noRegisters:'No registers yet, click Add',reconnecting:'Reconnecting…',opcuaAuth:'Auth Type',authAnonymous:'Anonymous',authUsername:'Username & password',authCertificate:'X.509 certificate',opcuaSecPolicy:'Security Policy',opcuaSecMode:'Security Mode',opcuaUserCert:'User certificate (.pem/.der)',opcuaUserKey:'User private key (.pem)',opcuaAppCert:'Application cert (optional)',opcuaAppKey:'Application key (optional)',opcuaCertHint:'User cert must be trusted in the server UserPKI; self-sign with openssl, see README',opcuaAppCertHint:'Leave empty to auto-generate a self-signed app certificate',topicTree:'Topic Tree',subscribeAll:'Subscribe #',unsubscribeAll:'Unsubscribe #',clearTopics:'Clear',topicEmpty:'No topics yet — connect and subscribe #',topicSearch:'Filter topics…',topicChart:'Chart',topicHistory:'History'}
 };
 let lang='en';
 const t=k=>(I18N[lang]||{})[k]||k;
-function applyLang(){try{document.querySelectorAll('[data-i18n]').forEach(e=>{const v=t(e.dataset.i18n);if(v==null)return;if(v.includes('<'))e.innerHTML=v;else e.textContent=v;});$('lang-toggle').textContent=lang==='zh'?'EN':'中';}catch(e){console.warn('lang:',e)}}
+function applyLang(){try{document.querySelectorAll('[data-i18n]').forEach(e=>{const v=t(e.dataset.i18n);if(v==null)return;if(v.includes('<'))e.innerHTML=v;else e.textContent=v;});document.querySelectorAll('[data-i18n-ph]').forEach(e=>{const v=t(e.dataset.i18nPh);if(v!=null)e.placeholder=v;});$('lang-toggle').textContent=lang==='zh'?'EN':'中';}catch(e){console.warn('lang:',e)}}
 
 /* ─── State ─── */
-const S={connected:false,connecting:false,charts:[],data:{},inst:{},maxId:null,maxInst:null,nextId:1,editId:null,lastJson:null,jsonCount:0,selectedId:null,lastPayloadByTopic:{},selectedJsonTopic:null,gridGap:12,panelH:{connection:null,json:null},msgRate:0,msgRateTimer:0,totalPoints:0,opcua:{connected:false,connecting:false,endpoint:'',sampling:1000,nodes:[],browseResults:[],browseNode:'i=84'},modbus:{connected:false,connecting:false,host:'127.0.0.1',port:502,unitId:1,intervalMs:1000,registers:[]}};
+const S={connected:false,connecting:false,charts:[],data:{},inst:{},maxId:null,maxInst:null,nextId:1,editId:null,lastJson:null,jsonCount:0,selectedId:null,lastPayloadByTopic:{},selectedJsonTopic:null,gridGap:12,panelH:{connection:null,json:null},msgRate:0,msgRateTimer:0,totalPoints:0,opcua:{connected:false,connecting:false,endpoint:'',sampling:1000,nodes:[],browseResults:[],browseNode:'i=84',auth:{type:'anonymous',username:'',password:'',securityPolicy:'None',securityMode:'None',userCert:'',userKey:'',appCert:'',appKey:''}},modbus:{connected:false,connecting:false,host:'127.0.0.1',port:502,unitId:1,intervalMs:1000,registers:[]},topics:{map:new Map(),collapsed:new Set(),filter:'',subAll:false,renderTimer:null,selected:null,showHist:new Set()}};
 let dragSrc=null;
 
 /* ─── Toast system ─── */
@@ -69,8 +69,8 @@ let jsonPreviewTimer=null;
 function queueUp(id){if(document.hidden)return;uq.add(id);if(!rafId){rafId=requestAnimationFrame(()=>{uq.forEach(id=>_upd(id));uq.clear();rafId=null;if(S.maxId!==null)updBI();});}}
 
 /* ─── Storage ─── */
-function save(){try{const c=S.charts.map(c=>({id:c.id,title:c.title,topic:c.topic,source:c.source||'mqtt',mode:c.mode,expression:c.expression,maxPoints:c.maxPoints,color:c.color,yLabel:c.yLabel,paused:c.paused,fieldsFilter:c.fieldsFilter||[],timeRange:c.timeRange||DEFAULT_TIME_RANGE,h:c.h,limits:c.limits,subKey:c.subKey||'',hiddenFields:c.hiddenFields||[]}));localStorage.setItem(STORE_KEY,JSON.stringify({charts:c,nextId:S.nextId,broker:$('broker-url').value,lang,gridGap:S.gridGap,panelH:S.panelH,opcua:{endpoint:$('opcua-endpoint').value,sampling:+$('opcua-sampling').value||1000,nodes:S.opcua.nodes.map(n=>({nodeId:n.nodeId,displayName:n.displayName}))},modbus:{host:$('modbus-host').value,port:+$('modbus-port').value||502,unitId:+$('modbus-unit').value||1,intervalMs:+$('modbus-poll').value||1000,registers:S.modbus.registers}}));}catch{}}
-function load(){try{const r=localStorage.getItem(STORE_KEY);if(!r)return;const c=JSON.parse(r);if(c.lang)lang=c.lang;if(c.broker)$('broker-url').value=c.broker;if(c.gridGap)S.gridGap=c.gridGap;if(c.panelH)S.panelH={...{connection:null,json:null},...c.panelH};if(c.opcua){S.opcua.endpoint=c.opcua.endpoint||'';S.opcua.sampling=c.opcua.sampling||1000;S.opcua.nodes=(c.opcua.nodes||[]).map(n=>({...n,value:null,quality:'',timestamp:''}));}if(c.modbus){S.modbus.host=c.modbus.host||'127.0.0.1';S.modbus.port=c.modbus.port||502;S.modbus.unitId=c.modbus.unitId==null?1:c.modbus.unitId;S.modbus.intervalMs=c.modbus.intervalMs||1000;S.modbus.registers=(c.modbus.registers||[]).map(r=>({...r,value:null,timestamp:''}));}if(c.charts)c.charts.forEach(ch=>{S.charts.push({...ch,source:ch.source||'mqtt',paused:ch.paused||false,fieldsFilter:ch.fieldsFilter||[],timeRange:ch.timeRange||DEFAULT_TIME_RANGE,h:ch.h,limits:ch.limits||JSON.parse(JSON.stringify(DLIMITS)),subKey:ch.subKey||'',hiddenFields:ch.hiddenFields||[]});S.data[ch.id]={fields:{}};if(ch.id>=S.nextId)S.nextId=ch.id+1;});if(c.nextId)S.nextId=Math.max(S.nextId,c.nextId);}catch{}}
+function save(){try{const c=S.charts.map(c=>({id:c.id,title:c.title,topic:c.topic,source:c.source||'mqtt',mode:c.mode,expression:c.expression,maxPoints:c.maxPoints,color:c.color,yLabel:c.yLabel,paused:c.paused,fieldsFilter:c.fieldsFilter||[],timeRange:c.timeRange||DEFAULT_TIME_RANGE,h:c.h,limits:c.limits,subKey:c.subKey||'',hiddenFields:c.hiddenFields||[]}));localStorage.setItem(STORE_KEY,JSON.stringify({charts:c,nextId:S.nextId,broker:$('broker-url').value,lang,gridGap:S.gridGap,panelH:S.panelH,opcua:{endpoint:$('opcua-endpoint').value,sampling:+$('opcua-sampling').value||1000,nodes:S.opcua.nodes.map(n=>({nodeId:n.nodeId,displayName:n.displayName})),auth:readOpcuaAuth()},modbus:{host:$('modbus-host').value,port:+$('modbus-port').value||502,unitId:+$('modbus-unit').value||1,intervalMs:+$('modbus-poll').value||1000,registers:S.modbus.registers}}));}catch{}}
+function load(){try{const r=localStorage.getItem(STORE_KEY);if(!r)return;const c=JSON.parse(r);if(c.lang)lang=c.lang;if(c.broker)$('broker-url').value=c.broker;if(c.gridGap)S.gridGap=c.gridGap;if(c.panelH)S.panelH={...{connection:null,json:null},...c.panelH};if(c.opcua){S.opcua.endpoint=c.opcua.endpoint||'';S.opcua.sampling=c.opcua.sampling||1000;S.opcua.nodes=(c.opcua.nodes||[]).map(n=>({...n,value:null,quality:'',timestamp:''}));if(c.opcua.auth)S.opcua.auth={...S.opcua.auth,...c.opcua.auth};}if(c.modbus){S.modbus.host=c.modbus.host||'127.0.0.1';S.modbus.port=c.modbus.port||502;S.modbus.unitId=c.modbus.unitId==null?1:c.modbus.unitId;S.modbus.intervalMs=c.modbus.intervalMs||1000;S.modbus.registers=(c.modbus.registers||[]).map(r=>({...r,value:null,timestamp:''}));}if(c.charts)c.charts.forEach(ch=>{S.charts.push({...ch,source:ch.source||'mqtt',paused:ch.paused||false,fieldsFilter:ch.fieldsFilter||[],timeRange:ch.timeRange||DEFAULT_TIME_RANGE,h:ch.h,limits:ch.limits||JSON.parse(JSON.stringify(DLIMITS)),subKey:ch.subKey||'',hiddenFields:ch.hiddenFields||[]});S.data[ch.id]={fields:{}};if(ch.id>=S.nextId)S.nextId=ch.id+1;});if(c.nextId)S.nextId=Math.max(S.nextId,c.nextId);}catch{}}
 
 function applyGridGap(){const c=$('charts-container');if(c)c.style.gap=S.gridGap+'px';}
 
@@ -79,7 +79,7 @@ window.onerror=(m,s,l,c,e)=>{console.error('GLOBAL:',m,e);try{toast('Error: '+m,
 document.addEventListener('DOMContentLoaded',()=>{
   try{
   if(typeof Chart==='undefined'){document.body.innerHTML=`<div style="display:flex;align-items:center;justify-content:center;height:100vh;background:#0b0f17;color:#ef4444;font-family:sans-serif;flex-direction:column;gap:12px"><h2>Chart.js failed to load</h2><p style="color:#94a3b8;font-size:13px">Check network connection or reload</p></div>`;return;}
-  load();setupEv();applyLang();renderGrid();setupMQTT();setupOPCUA();setupModbus();restoreSourceForms();setupPanelResizers();
+  load();setupEv();applyLang();renderGrid();setupMQTT();setupOPCUA();setupModbus();restoreSourceForms();setupPanelResizers();renderTopicTree();
   applyGridGap();
   applyPanelHeights();
   setInterval(pruneAll,5000);
@@ -181,6 +181,7 @@ function setupMQTT(){
     if(typeof payload==='string'){try{payload=JSON.parse(payload)}catch{return}}
     S.lastPayloadByTopic[topic]=payload;
     S.lastJson={topic,payload};
+    recordTopic(topic,payload);
     if(S.jsonCount<999999)S.jsonCount++;
     if(!S.selectedJsonTopic)S.selectedJsonTopic=topic;
     if(!jsonPreviewTimer){jsonPreviewTimer=setTimeout(()=>{renderJsonPreview();jsonPreviewTimer=null;},500);}
@@ -210,6 +211,44 @@ function setupOPCUA() {
     feedValue('opcua:' + ev.nodeId, ev.value);
   });
   window.opcuaAPI.onStatus(({ status, message }) => onOpcuaStatus(status, message));
+  // v1.2.0: auth UI — type select shows/hides username / certificate
+  // sections; security mode toggles the optional app-cert section.
+  $('opcua-auth-type').onchange = updateOpcuaAuthUI;
+  $('opcua-sec-mode').onchange = updateOpcuaAuthUI;
+  $('opcua-user-cert-btn').onclick = async () => { const r = await pickFile([{ name: 'Certificates', extensions: ['pem', 'der', 'crt'] }, { name: 'All Files', extensions: ['*'] }]); if (r) $('opcua-user-cert').value = r; };
+  $('opcua-user-key-btn').onclick = async () => { const r = await pickFile([{ name: 'Private Keys', extensions: ['pem', 'key'] }, { name: 'All Files', extensions: ['*'] }]); if (r) $('opcua-user-key').value = r; };
+  $('opcua-app-cert-btn').onclick = async () => { const r = await pickFile([{ name: 'Certificates', extensions: ['pem', 'der', 'crt'] }, { name: 'All Files', extensions: ['*'] }]); if (r) $('opcua-app-cert-file').value = r; };
+  $('opcua-app-key-btn').onclick = async () => { const r = await pickFile([{ name: 'Private Keys', extensions: ['pem', 'key'] }, { name: 'All Files', extensions: ['*'] }]); if (r) $('opcua-app-key-file').value = r; };
+  updateOpcuaAuthUI();
+}
+async function pickFile(filters) {
+  if (!window.winAPI || !window.winAPI.pickFile) { toast('File picker not available', 'warn'); return null; }
+  try {
+    const r = await window.winAPI.pickFile({ filters });
+    if (r && !r.canceled && r.filePaths && r.filePaths.length) return r.filePaths[0];
+  } catch (e) { toast(e.message || 'pick file failed', 'error'); }
+  return null;
+}
+function updateOpcuaAuthUI() {
+  const type = $('opcua-auth-type').value;
+  $('opcua-auth-username').style.display = type === 'username' ? '' : 'none';
+  $('opcua-auth-cert').style.display = type === 'certificate' ? '' : 'none';
+  $('opcua-app-cert').style.display = $('opcua-sec-mode').value !== 'None' ? '' : 'none';
+}
+function readOpcuaAuth() {
+  const auth = {
+    type: $('opcua-auth-type').value || 'anonymous',
+    username: $('opcua-username').value.trim(),
+    password: $('opcua-password').value,
+    securityPolicy: $('opcua-sec-policy').value || 'None',
+    securityMode: $('opcua-sec-mode').value || 'None',
+    userCertificateFile: $('opcua-user-cert').value.trim(),
+    userPrivateKeyFile: $('opcua-user-key').value.trim(),
+    certificateFile: $('opcua-app-cert-file').value.trim(),
+    privateKeyFile: $('opcua-app-key-file').value.trim(),
+  };
+  S.opcua.auth = { type: auth.type, username: auth.username, password: auth.password, securityPolicy: auth.securityPolicy, securityMode: auth.securityMode, userCert: auth.userCertificateFile, userKey: auth.userPrivateKeyFile, appCert: auth.certificateFile, appKey: auth.privateKeyFile };
+  return auth;
 }
 function onOpcuaStatus(status, message) {
   S.opcua.connecting = false; $('opcua-connect-btn').disabled = false;
@@ -233,7 +272,7 @@ async function doOpcuaConnect() {
   const url = $('opcua-endpoint').value.trim(); if (!url) return;
   const st = $('opcua-status-text'); st.textContent = t('connecting'); st.style.color = 'var(--warning)';
   $('opcua-connect-btn').disabled = true; S.opcua.connecting = true; save();
-  const r = await window.opcuaAPI.connect({ endpointUrl: url, samplingInterval: +$('opcua-sampling').value || 1000 });
+  const r = await window.opcuaAPI.connect({ endpointUrl: url, samplingInterval: +$('opcua-sampling').value || 1000, auth: readOpcuaAuth() });
   if (!r.success) { S.opcua.connecting = false; $('opcua-connect-btn').disabled = false; st.textContent = t('connectionFailed') + (r.error ? ': ' + r.error : ''); st.style.color = 'var(--error)'; toast(t('connectionFailed'), 'error'); }
   else toast(t('connected'), 'success');
 }
@@ -351,6 +390,17 @@ function renderModbusRegisters() {
 function restoreSourceForms() {
   if (S.opcua.endpoint) $('opcua-endpoint').value = S.opcua.endpoint;
   if (S.opcua.sampling) $('opcua-sampling').value = S.opcua.sampling;
+  const a = S.opcua.auth || {};
+  if (a.type) $('opcua-auth-type').value = a.type;
+  if (a.username != null) $('opcua-username').value = a.username;
+  if (a.password != null) $('opcua-password').value = a.password;
+  if (a.securityPolicy) $('opcua-sec-policy').value = a.securityPolicy;
+  if (a.securityMode) $('opcua-sec-mode').value = a.securityMode;
+  if (a.userCert != null) $('opcua-user-cert').value = a.userCert;
+  if (a.userKey != null) $('opcua-user-key').value = a.userKey;
+  if (a.appCert != null) $('opcua-app-cert-file').value = a.appCert;
+  if (a.appKey != null) $('opcua-app-key-file').value = a.appKey;
+  updateOpcuaAuthUI();
   if (S.modbus.host) $('modbus-host').value = S.modbus.host;
   if (S.modbus.port) $('modbus-port').value = S.modbus.port;
   if (S.modbus.unitId != null) $('modbus-unit').value = S.modbus.unitId;
@@ -360,6 +410,140 @@ function restoreSourceForms() {
 
 function escJs(s){return esc(s).replace(/'/g,"\\'")}
 function selectJsonTopic(topic){S.selectedJsonTopic=topic;renderJsonPreview();}
+
+/* ─── MQTT Topic Tree (v1.2.0) ─────────────────────────────
+   Live hierarchical tree of received topics. Interaction model
+   inspired by MQTT Explorer / MonsterMQ Explorer (see
+   THIRD-PARTY-NOTICES.md), implemented from scratch — no code
+   copied. recordTopic() runs on every incoming message; rendering
+   is throttled (~400 ms) so a burst of topics stays cheap.
+   Caps: 2000 topics, 10 payloads of history per topic. */
+const TOPIC_MAX = 2000;
+const TOPIC_HIST_MAX = 10;
+function recordTopic(topic, payload) {
+  const T = S.topics;
+  let e = T.map.get(topic);
+  if (!e) {
+    if (T.map.size >= TOPIC_MAX) return; // cap: ignore new topics beyond limit
+    e = { topic, count: 0, last: null, lastTs: 0, hist: [] };
+    T.map.set(topic, e);
+  }
+  e.count++;
+  e.last = payload;
+  e.lastTs = Date.now();
+  e.hist.unshift({ ts: e.lastTs, payload });
+  if (e.hist.length > TOPIC_HIST_MAX) e.hist.length = TOPIC_HIST_MAX;
+  scheduleTreeRender();
+}
+function scheduleTreeRender() {
+  const T = S.topics;
+  if (T.renderTimer) return;
+  T.renderTimer = setTimeout(() => { T.renderTimer = null; renderTopicTree(); }, 400);
+}
+function renderTopicTree() {
+  const el = $('topic-tree'); if (!el) return;
+  const T = S.topics;
+  const cnt = $('topic-count'); if (cnt) cnt.textContent = String(T.map.size);
+  if (!T.map.size) { el.innerHTML = `<div class="src-empty">${t('topicEmpty')}</div>`; return; }
+  const filter = T.filter.trim().toLowerCase();
+  const root = {};
+  for (const e of T.map.values()) {
+    if (filter && !e.topic.toLowerCase().includes(filter)) continue;
+    const segs = e.topic.split('/');
+    let node = root;
+    for (let i = 0; i < segs.length; i++) {
+      const seg = segs[i] || '(empty)';
+      node[seg] = node[seg] || { __children: {}, __leaf: null };
+      if (i === segs.length - 1) node[seg].__leaf = e;
+      node = node[seg].__children;
+    }
+  }
+  if (!Object.keys(root).length) { el.innerHTML = `<div class="src-empty">${t('topicEmpty')}</div>`; return; }
+  el.innerHTML = renderTopicBranch(root, '', 0);
+}
+function topicLeafRow(e, seg, depth) {
+  const sel = S.topics.selected === e.topic ? ' tt-sel' : '';
+  const last = e.last == null ? '' : (typeof e.last === 'object' ? JSON.stringify(e.last) : String(e.last));
+  let html = `<div class="tt-leaf${sel}" style="padding-left:${depth * 14 + 4}px" onclick="selectTopicTreeLeaf('${escJs(e.topic)}')" title="${esc(e.topic)}">`
+    + `<span class="tt-name">${esc(seg)}</span>`
+    + `<span class="tt-count-badge">${e.count}</span>`
+    + `<span class="tt-val">${esc(last.slice(0, 40))}</span>`
+    + `<button class="tt-act" title="${t('topicChart')}" onclick="event.stopPropagation();chartTopicFromTree('${escJs(e.topic)}')">📈</button>`
+    + `<button class="tt-act" title="${t('topicHistory')}" onclick="event.stopPropagation();toggleTopicHistory('${escJs(e.topic)}')">🕘</button>`
+    + `</div>`;
+  if (S.topics.showHist.has(e.topic)) {
+    html += `<div class="tt-hist" style="padding-left:${depth * 14 + 16}px">` + e.hist.map((h) => `<div class="tt-hist-row"><span class="tt-hist-ts">${new Date(h.ts).toLocaleTimeString()}</span><span class="tt-hist-val">${esc(typeof h.payload === 'object' ? JSON.stringify(h.payload) : String(h.payload)).slice(0, 120)}</span></div>`).join('') + `</div>`;
+  }
+  return html;
+}
+function renderTopicBranch(node, path, depth) {
+  let html = '';
+  for (const seg of Object.keys(node).sort()) {
+    const child = node[seg];
+    const full = path ? path + '/' + seg : seg;
+    const hasChildren = Object.keys(child.__children).length > 0;
+    const collapsed = S.topics.collapsed.has(full);
+    if (hasChildren) {
+      const count = countTopicSubtree(child);
+      html += `<div class="tt-branch" style="padding-left:${depth * 14 + 4}px" onclick="toggleTopicBranch('${escJs(full)}')"><span class="tt-toggle">${collapsed ? '▸' : '▾'}</span><span class="tt-name">${esc(seg)}</span><span class="tt-count-badge">${count}</span></div>`;
+      if (!collapsed) {
+        if (child.__leaf) html += topicLeafRow(child.__leaf, seg + ' (topic)', depth + 1);
+        html += renderTopicBranch(child.__children, full, depth + 1);
+      }
+    } else if (child.__leaf) {
+      html += topicLeafRow(child.__leaf, seg, depth);
+    }
+  }
+  return html;
+}
+function countTopicSubtree(node) {
+  let n = node.__leaf ? node.__leaf.count : 0;
+  for (const k of Object.keys(node.__children)) n += countTopicSubtree(node.__children[k]);
+  return n;
+}
+function toggleTopicBranch(path) {
+  if (S.topics.collapsed.has(path)) S.topics.collapsed.delete(path);
+  else S.topics.collapsed.add(path);
+  renderTopicTree();
+}
+function selectTopicTreeLeaf(topic) {
+  S.topics.selected = topic;
+  S.selectedJsonTopic = topic;
+  renderJsonPreview();
+  renderTopicTree();
+}
+function chartTopicFromTree(topic) {
+  S.selectedJsonTopic = topic;
+  S.topics.selected = topic;
+  renderJsonPreview();
+  openModal();
+}
+function toggleTopicHistory(topic) {
+  if (S.topics.showHist.has(topic)) S.topics.showHist.delete(topic);
+  else S.topics.showHist.add(topic);
+  renderTopicTree();
+}
+async function toggleSubAll() {
+  if (!S.connected) { toast(lang === 'zh' ? '请先连接 MQTT' : 'Connect MQTT first', 'warn'); return; }
+  const btn = $('topic-suball-btn');
+  if (!S.topics.subAll) {
+    const r = await window.mqttAPI.subscribe('#');
+    if (!r || !r.success) { toast((r && r.error) || 'subscribe # failed', 'error'); return; }
+    S.topics.subAll = true;
+    btn.textContent = t('unsubscribeAll');
+  } else {
+    await window.mqttAPI.unsubscribe('#');
+    S.topics.subAll = false;
+    btn.textContent = t('subscribeAll');
+  }
+}
+function clearTopics() {
+  S.topics.map.clear();
+  S.topics.collapsed.clear();
+  S.topics.showHist.clear();
+  S.topics.selected = null;
+  renderTopicTree();
+}
 
 function renderJsonPreview(){
   try{
@@ -457,6 +641,7 @@ function onStatus(status,msg){
       S.connected=false;$('disconnect-btn').disabled=true;
       dot.className='status-dot off';st.textContent=t('disconnected');st.style.color='var(--text-3)';
       $('probe-group').style.display='none';
+      S.topics.subAll=false;const tsb=$('topic-suball-btn');if(tsb)tsb.textContent=t('subscribeAll');
       break;
     case 'offline':st.textContent=t('offline');st.style.color='var(--warning)';dot.className='status-dot wait';break;
     case 'error':st.textContent=t('connectionFailed')+(msg?': '+msg:'');st.style.color='var(--error)';dot.className='status-dot err';break;
@@ -484,6 +669,9 @@ function setupEv(){
   $('modbus-label').addEventListener('keydown',e=>{if(e.key==='Enter')addModbusRegister();});
   $('chart-source').onchange=onSourceChange;
   $('probe-topic').addEventListener('keydown',e=>{if(e.key==='Enter')probeTopic();});
+  $('topic-search').oninput=e=>{S.topics.filter=e.target.value;renderTopicTree();};
+  $('topic-suball-btn').onclick=toggleSubAll;
+  $('topic-clear-btn').onclick=clearTopics;
   $('add-chart-btn').onclick=()=>openModal();
   $('empty-add-btn').onclick=()=>openModal();
   $('modal-save').onclick=saveChart;

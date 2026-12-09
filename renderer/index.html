@@ -63,6 +63,21 @@
         </div>
       </div>
 
+      <div class="nav-sec nav-sec-ltd" id="panel-topics" data-panel="topics">
+        <div class="nav-head collapsed" onclick="togglePanel(this)">
+          <span><span data-i18n="topicTree">Topic Tree</span> <span class="tt-count" id="topic-count">0</span></span>
+          <svg class="chev" viewBox="0 0 24 24" width="13" height="13"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" fill="none"/></svg>
+        </div>
+        <div class="nav-body" id="panel-topics-body">
+          <div class="field"><input type="text" id="topic-search" data-i18n-ph="topicSearch" placeholder="Filter topics…" /></div>
+          <div class="btn-row" style="margin-top:0">
+            <button id="topic-suball-btn" class="btn btn-mini btn-ghost" data-i18n="subscribeAll">Subscribe #</button>
+            <button id="topic-clear-btn" class="btn btn-mini btn-ghost" data-i18n="clearTopics">Clear</button>
+          </div>
+          <div id="topic-tree" class="tt-tree"><div class="src-empty" data-i18n="topicEmpty">No topics yet — connect and subscribe #</div></div>
+        </div>
+      </div>
+
       <div class="nav-sec nav-sec-ltd" id="panel-opcua" data-panel="opcua">
         <div class="nav-head collapsed" onclick="togglePanel(this)">
           <span data-i18n="opcua">OPC UA</span>
@@ -76,6 +91,59 @@
           <div class="field">
             <label data-i18n="opcuaSampling">采样间隔 (ms)</label>
             <input type="number" id="opcua-sampling" value="1000" min="100" max="60000" />
+          </div>
+          <!-- v1.2.0: auth (anonymous / username / X.509 certificate) -->
+          <div class="field">
+            <label data-i18n="opcuaAuth">鉴权方式</label>
+            <select id="opcua-auth-type">
+              <option value="anonymous" data-i18n="authAnonymous">匿名</option>
+              <option value="username" data-i18n="authUsername">用户名密码</option>
+              <option value="certificate" data-i18n="authCertificate">X.509 证书</option>
+            </select>
+          </div>
+          <div id="opcua-auth-username" style="display:none">
+            <div class="field-row">
+              <div class="field flex-1"><label data-i18n="username">User</label><input type="text" id="opcua-username" placeholder="ops" /></div>
+              <div class="field flex-1"><label data-i18n="password">Pass</label><input type="password" id="opcua-password" placeholder="—" /></div>
+            </div>
+          </div>
+          <div class="field-row">
+            <div class="field flex-1"><label data-i18n="opcuaSecPolicy">安全策略</label><select id="opcua-sec-policy"><option value="None">None</option><option value="Basic128Rsa15">Basic128Rsa15</option><option value="Basic256">Basic256</option><option value="Basic256Sha256">Basic256Sha256</option><option value="Aes128_Sha256_RsaOaep">Aes128_Sha256_RsaOaep</option><option value="Aes256_Sha256_RsaPss">Aes256_Sha256_RsaPss</option></select></div>
+            <div class="field flex-1"><label data-i18n="opcuaSecMode">安全模式</label><select id="opcua-sec-mode"><option value="None">None</option><option value="Sign">Sign</option><option value="SignAndEncrypt">SignAndEncrypt</option></select></div>
+          </div>
+          <div id="opcua-auth-cert" style="display:none">
+            <div class="field">
+              <label data-i18n="opcuaUserCert">用户证书 (.pem/.der)</label>
+              <div style="display:flex;gap:6px">
+                <input type="text" id="opcua-user-cert" readonly placeholder="—" style="flex:1" />
+                <button id="opcua-user-cert-btn" class="btn btn-mini btn-ghost" data-i18n="browse">浏览</button>
+              </div>
+            </div>
+            <div class="field">
+              <label data-i18n="opcuaUserKey">用户私钥 (.pem)</label>
+              <div style="display:flex;gap:6px">
+                <input type="text" id="opcua-user-key" readonly placeholder="—" style="flex:1" />
+                <button id="opcua-user-key-btn" class="btn btn-mini btn-ghost" data-i18n="browse">浏览</button>
+              </div>
+            </div>
+            <span class="hint" data-i18n="opcuaCertHint">用户证书须已在服务器 UserPKI 受信；可用 openssl 自签，见 README</span>
+          </div>
+          <div id="opcua-app-cert" style="display:none">
+            <div class="field">
+              <label data-i18n="opcuaAppCert">应用证书（可选）</label>
+              <div style="display:flex;gap:6px">
+                <input type="text" id="opcua-app-cert-file" readonly placeholder="—" style="flex:1" />
+                <button id="opcua-app-cert-btn" class="btn btn-mini btn-ghost" data-i18n="browse">浏览</button>
+              </div>
+            </div>
+            <div class="field">
+              <label data-i18n="opcuaAppKey">应用私钥（可选）</label>
+              <div style="display:flex;gap:6px">
+                <input type="text" id="opcua-app-key-file" readonly placeholder="—" style="flex:1" />
+                <button id="opcua-app-key-btn" class="btn btn-mini btn-ghost" data-i18n="browse">浏览</button>
+              </div>
+            </div>
+            <span class="hint" data-i18n="opcuaAppCertHint">留空则自动生成自签应用证书</span>
           </div>
           <div class="btn-row">
             <button id="opcua-connect-btn" class="btn btn-primary" data-i18n="connect">Connect</button>

@@ -14,7 +14,63 @@
 const {
   OPCUAClient, AttributeIds, TimestampsToReturn,
   ClientSubscription, ClientMonitoredItem, DataType,
+  UserTokenType, MessageSecurityMode, SecurityPolicy,
 } = require('./vendor/node-opcua.cjs');
+const nodeFs = require('node:fs');
+
+/* ─── Auth options (v1.2.0) ───────────────────────────────
+   opts.auth = {
+     type: 'anonymous' | 'username' | 'certificate',   // default 'anonymous'
+     username, password,                               // type 'username'
+     userCertificateFile, userPrivateKeyFile,          // type 'certificate'
+       // user cert: .pem or .der (converted to DER below);
+       // private key: PEM text (node-opcua accepts a PEM string)
+     securityPolicy, securityMode,                     // secure channel:
+       // 'None' | 'Basic128Rsa15' | 'Basic256' | 'Basic256Sha256' |
+       // 'Aes128_Sha256_RsaOaep' | 'Aes256_Sha256_RsaPss' and
+       // 'None' | 'Sign' | 'SignAndEncrypt' (both default 'None')
+     certificateFile, privateKeyFile,                  // optional application
+       // certificate for the secure channel; node-opcua auto-generates a
+       // self-signed one when omitted
+   }
+   Patterns follow node-opcua issue #668 and the FUXA (MIT) OPC UA
+   driver structure; no code copied from either. Passwords are never
+   logged; they are only passed to createSession(). */
+const SECURITY_POLICIES = ['None', 'Basic128Rsa15', 'Basic256', 'Basic256Sha256', 'Aes128_Sha256_RsaOaep', 'Aes256_Sha256_RsaPss'];
+const SECURITY_MODES = ['None', 'Sign', 'SignAndEncrypt'];
+
+function pemToDer(pemText) {
+  const b64 = pemText.replace(/-----[^-]+-----/g, '').replace(/\s+/g, '');
+  return Buffer.from(b64, 'base64');
+}
+
+function readCertificateAsDer(filePath) {
+  const raw = nodeFs.readFileSync(filePath);
+  if (raw.length > 1 && raw[0] === 0x30) return raw; // DER: starts with SEQUENCE
+  return pemToDer(raw.toString('utf8'));
+}
+
+function buildIdentity(auth) {
+  if (!auth || auth.type === 'anonymous') return null; // createSession() defaults to anonymous
+  if (auth.type === 'username') {
+    if (!auth.username || !auth.password) throw new Error('Username and password are required for username authentication');
+    return { type: UserTokenType.UserName, userName: auth.username, password: auth.password };
+  }
+  if (auth.type === 'certificate') {
+    if (!auth.userCertificateFile || !auth.userPrivateKeyFile) {
+      throw new Error('User certificate and private key files are required for certificate authentication');
+    }
+    return {
+      type: UserTokenType.Certificate,
+      certificateData: readCertificateAsDer(auth.userCertificateFile),
+      // Raw PEM is deprecated by node-opcua in favour of keyOperations, but
+      // still supported; keyOperationsFromPrivateKey is not re-exported by
+      // the top-level node-opcua bundle, so PEM stays the portable choice.
+      privateKey: nodeFs.readFileSync(auth.userPrivateKeyFile, 'utf8'),
+    };
+  }
+  throw new Error(`Unknown auth type: ${auth.type}`);
+}
 
 const NODE_CLASS_NAMES = {
   0: 'Unspecified', 1: 'Object', 2: 'Variable', 4: 'Method',
@@ -32,16 +88,28 @@ class OpcuaClient {
     this.connected = false;
   }
 
+  // v1.1.0: anonymous only. v1.2.0: opts.auth (see header comment);
+  // securityPolicy/securityMode select the secure channel, auth selects
+  // the session identity. No app certificate needed: node-opcua
+  // auto-generates one for Sign/SignAndEncrypt when not given.
   async connect(endpointUrl, opts = {}) {
     await this.disconnect();
     const samplingDefault = opts.samplingInterval || 1000;
     this._samplingDefault = samplingDefault;
-    this.client = OPCUAClient.create({
+    const auth = opts.auth || { type: 'anonymous' };
+    const securityPolicy = SECURITY_POLICIES.includes(auth.securityPolicy) ? auth.securityPolicy : 'None';
+    const securityMode = SECURITY_MODES.includes(auth.securityMode) ? auth.securityMode : 'None';
+    const clientOptions = {
       endpointMustExist: false,
       connectionStrategy: { initialDelay: 1000, maxRetry: 5, maxDelay: 5000 },
       keepSessionAlive: true,
       requestedSessionTimeout: 60000,
-    });
+      securityMode: MessageSecurityMode[securityMode],
+      securityPolicy: SecurityPolicy[securityPolicy],
+    };
+    if (auth.certificateFile) clientOptions.certificateFile = auth.certificateFile;
+    if (auth.privateKeyFile) clientOptions.privateKeyFile = auth.privateKeyFile;
+    this.client = OPCUAClient.create(clientOptions);
     this.client.on('backoff', (retry, delay) => {
       this.emit({ type: 'status', status: 'reconnecting', message: `retry ${retry} in ${delay}ms` });
     });
@@ -51,7 +119,7 @@ class OpcuaClient {
     });
     try {
       await this.client.connect(endpointUrl);
-      this.session = await this.client.createSession();
+      this.session = await this.client.createSession(buildIdentity(auth));
       this.subscription = ClientSubscription.create(this.session, {
         requestedPublishingInterval: 1000,
         requestedLifetimeCount: 100,
